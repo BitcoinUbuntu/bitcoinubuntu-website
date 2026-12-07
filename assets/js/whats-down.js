@@ -197,12 +197,9 @@
         if (shown && shown !== "cant" && busy()) waiting = true;   // same reading drawn later, when focus leaves
         else { cur = data; shown = data.checked_at; draw(now); }
       }
-      var cat = Date.parse(cur.checked_at), count = 0, w = Date.parse(cur.watched_from || "");
-      cur.groups.forEach(function (g) { count += g.ids.length; });
-      // Says what the page covers in the first screen (review round 2)
-      el.checked.innerHTML = "We check " + count + " Bitcoin wallets, exchanges and payment services every 5 minutes, on each company's own status page. " +
-        "Last check at <strong>" + hm(cat) + " UTC</strong>, " + ago(now - Math.min(cat, now)) + "." +
-        (w > now - 24 * 3600 * 1000 ? " The lines start at " + when(w, now) + " UTC, when we began checking." : "");
+      var cat = Date.parse(cur.checked_at);
+      // Just the time (Glenn, 7 Dec 2026: no "We check N services..." or "The lines start at..." sentences)
+      el.checked.innerHTML = "Last checked at <strong>" + hm(cat) + " UTC</strong>, " + ago(now - Math.min(cat, now)) + ".";
     } else {
       if (shown === "cant") return;                       // already showing the list: rebuilding it would drop focus
       shown = "cant";
@@ -221,7 +218,7 @@
       data.groups.forEach(function (g) { ids = ids.concat(g.ids); });
       var trouble = ids.filter(function (id) { return data.services[id].state !== "ok"; })
         .sort(function (a, b) { return ORDER.indexOf(data.services[a].state) - ORDER.indexOf(data.services[b].state); });
-      var working = ids.length - trouble.length, html;
+      var html;
       if (!trouble.length) {
         html = "Everything is working.";
       } else {
@@ -240,18 +237,39 @@
           if (these.length > 4) names.push(these.length - 3 + " others");
           return andList(names) + " " + (these.length === 1 ? st.say : st.says) + ".";
         }).filter(Boolean).join(" ");
-        html +=' <span class="bu-status__ok">' + (working === 0 ? "Nothing else is working." :
-          "The other " + working + " " + (working === 1 ? "is" : "are") + " working.") + "</span>";
+        // No "The other 18 are working." after the names (Glenn, 7 Dec 2026: it goes without saying)
       }
       el.summary.innerHTML = html;
       el.key.hidden = false;
       keyNone(Date.parse(data.watched_from || "") > at - 24 * 3600 * 1000);
       el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
+      if (!drawn) { drawn = true; flash(); }             // opened from a link with #svc-..., before the rows existed
   }
+  var drawn = false;
 
   // The shipped page starts with a neutral headline and the plain list; say we're loading (review round 4: a static
   // "Loading" line could stay forever if this script never ran). If the first request hangs where it can't be
   // aborted, show "We can't check right now" anyway once the timeout has passed.
+  // A row reached from the headline is tinted, then fades (Glenn, 7 Dec 2026; the fade is in bu.css). Run on every
+  // jump, the same name clicked twice included, which fires no hashchange.
+  function flash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id.indexOf("svc-") !== 0) return;
+    var r = document.getElementById(id);
+    if (!r) return;
+    r.classList.remove("is-flash");
+    void r.offsetWidth;                                   // restart the animation
+    r.classList.add("is-flash");
+  }
+  document.addEventListener("animationend", function (e) {
+    if (e.animationName === "bu-flash") e.target.classList.remove("is-flash");
+  });
+  window.addEventListener("hashchange", flash);
+  el.summary.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#svc-"]');
+    if (a && a.getAttribute("href") === location.hash) flash();
+  });
+
   if (!el.sample) el.checked.textContent = "Loading the latest readings.";
   load();
   setTimeout(function () { if (!data) render(); }, TIMEOUT_MS + 2000);
