@@ -144,6 +144,9 @@ p { margin: 0; }
 /* menu.js hides the header while scrolling down and brings it back on any scroll up. */
 .bu-header.is-hidden { transform: translateY(calc(-100% - 4px)); }
 html { scroll-padding-top: 7rem; }   /* keyboard focus never lands under the header */
+/* A jump to a section lands on its heading, not on its top edge: the section's own border and top padding slide
+   up behind the header, so there's one line under the header, not two (Glenn, 7 Dec 2026). */
+.bu-section[id] { scroll-margin-top: -3rem; }   /* lands the border above the header bottom at every width and text size */
 /* Long words and addresses at 200% text: break inside grid and flex children too (re-review) */
 h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywhere; hyphens: auto; }
 .bu-split > *, .bu-cards > *, .bu-card > *, .bu-stack > *, .bu-pair > *, .bu-hero__grid > *, .bu-service__top > *, .bu-status > * { min-width: 0; }
