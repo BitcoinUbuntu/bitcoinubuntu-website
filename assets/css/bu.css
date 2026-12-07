@@ -754,3 +754,7 @@ html:not(.js) .bu-js-only { display: none; }
 [hidden] { display: none !important; }
 /* Track cards run their head and dividers edge to edge: the large-text padding rule for cards above must not reach them. */
 .bu-card.bu-track { padding: 0; }
+
+/* What's down?: the status-page link sits close under the service's name (Glenn, 7 Dec 2026). The link keeps a
+   44 px tap area through padding, and a matching negative margin stops that padding from pushing the line apart. */
+.bu-service p a { min-height: 0; padding-block: 0.65em; margin-block: -0.65em; }
