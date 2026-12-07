@@ -1,0 +1,769 @@
+/* Bitcoin Ubuntu – direction A, Sticker (chosen 7 Dec 2026)
+   One family: Archivo, self-hosted. Headings condensed, body normal width.
+   Sizes in rem so the phone's text-size setting scales the page. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-var-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  /* Colour */
+  --bu-ink: #231f20;        /* text, borders, shadows (logo ink) */
+  --bu-paper: #ffffff;      /* ground */
+  --bu-mint: #5ddec2;       /* highlight, featured, merchant story */
+  --bu-mint-tint: #e6f9f4;  /* quiet section ground */
+  --bu-orange: #f7941f;     /* logo orange: primary button shadow, small accents only, never text */
+  --bu-muted: #5c5658;      /* secondary text, 7.0:1 on white */
+  --bu-line: #8a8486;       /* status "working" line, 3.6:1 on white */
+
+  /* Status (status page only) */
+  --bu-down: #c2261f;
+  --bu-problem: #d9700a;       /* wave line */
+  --bu-problem-text: #9a4a00;  /* label text */
+  --bu-sample: #5b3fd1;
+  --bu-sample-tint: #f1eeff;
+  --bu-sample-stripe: #e4ddff;
+  --bu-ink-rule: #4a4446;     /* rules on the ink footer */
+  --bu-on-ink-muted: #d8d3d4; /* small text on ink, 11:1 */
+
+  /* Type */
+  --bu-font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bu-condensed: 75%;
+  --bu-text-sm: 0.9375rem;   /* 15px */
+  --bu-text: 1.125rem;       /* 18px body */
+  --bu-text-lg: 1.25rem;     /* 20px lead */
+  --bu-text-ui: 1rem;        /* 16px: dense UI text: status rows, lesson and session bodies, notes under buttons */
+  --bu-h4: 1.1875rem;        /* 19px: list titles: service and wallet names, lesson titles, questions */
+  --bu-h3: 1.5rem;
+  --bu-h2-sm: clamp(1.75rem, 1.45rem + 1vw, 2.1rem);    /* sub-sections: status groups, guide h2, track heads, callouts, quote */
+  --bu-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --bu-h1: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
+  --bu-h1-sm: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);  /* page headlines other than the home hero: Campus, the status sentence */
+  --bu-stat: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+
+  /* Shape */
+  --bu-border: var(--bu-stroke) solid var(--bu-ink);
+  --bu-stroke: 3px;
+  --bu-radius-sm: 12px;
+  --bu-radius-btn: 14px;
+  --bu-radius-photo: 18px;
+  --bu-radius: 16px;
+  --bu-radius-pill: 999px;
+  --bu-radius-xs: 4px;       /* tags, bar ends, inline code */
+  --bu-radius-inner: 8px;    /* a photo inside its sticker */
+  --bu-stroke-thin: 2px;     /* list dividers, small buttons and tags */
+  --bu-stroke-hair: 1px;     /* hairlines: status rows, table rows, sources, the square tag, inline code */
+  /* Spacing: a 4 px scale. Gaps under 4 px (optical nudges) stay literal. */
+  --bu-space-1: 0.25rem; --bu-space-2: 0.5rem; --bu-space-3: 0.75rem; --bu-space-4: 1rem; --bu-space-5: 1.25rem; --bu-space-6: 1.5rem;
+  --bu-space-8: 2rem; --bu-space-10: 2.5rem; --bu-space-12: 3rem; --bu-space-14: 3.5rem; --bu-space-16: 4rem; --bu-space-24: 6rem;
+  --bu-shadow-sm: 4px 4px 0 var(--bu-ink);
+  --bu-shadow: 6px 6px 0 var(--bu-ink);
+  --bu-shadow-lg: 10px 10px 0 var(--bu-ink);
+  --bu-shadow-orange: 6px 6px 0 var(--bu-orange);
+  --bu-shadow-hover: 8px 8px 0 var(--bu-ink);
+  --bu-shadow-pressed: 2px 2px 0 var(--bu-ink);
+  --bu-shadow-orange-hover: 8px 8px 0 var(--bu-orange);
+  --bu-shadow-orange-pressed: 2px 2px 0 var(--bu-orange);
+  --bu-shadow-mint: 10px 10px 0 var(--bu-mint);
+
+  /* Space */
+  --bu-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --bu-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --bu-max: 80rem;
+  --bu-column: 46rem;  /* the one reading column: articles, status, section intros, FAQ */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bu-paper);
+  color: var(--bu-ink);
+  font-family: var(--bu-font);
+  font-size: var(--bu-text);
+  line-height: 1.55;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--bu-ink); text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--bu-ink); outline-offset: 3px; }
+.bu-mint :focus-visible, .bu-btn--primary:focus-visible { outline-color: var(--bu-ink); }
+
+h1, h2, h3, .bu-condensed {
+  font-weight: 800;
+  font-stretch: var(--bu-condensed);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--bu-h1); }
+h2 { font-size: var(--bu-h2); }
+h3 { font-size: var(--bu-h3); line-height: 1.1; }
+p { margin: 0; }
+.bu-lead { font-size: var(--bu-text-lg); max-width: 36em; }
+.bu-muted { color: var(--bu-muted); }
+
+.bu-wrap { max-width: var(--bu-max); margin: 0 auto; padding: 0 var(--bu-gutter); }
+.bu-section { padding: var(--bu-section) 0; }
+.bu-section--tint { background: var(--bu-mint-tint); border-top: var(--bu-border); border-bottom: var(--bu-border); }
+.bu-section__head { display: grid; gap: var(--bu-space-4); max-width: var(--bu-column); margin-bottom: var(--bu-space-10); }
+
+.bu-skip {
+  position: absolute; left: 1rem; z-index: 60;   /* above the sticky header (50) */
+  padding: var(--bu-space-3) var(--bu-space-4); background: var(--bu-mint); border: var(--bu-border); border-radius: var(--bu-radius-sm);
+  font-weight: 700; text-decoration: none;
+}
+
+/* Highlight: the mint marker behind a key phrase. One per headline. */
+.bu-mark {
+  background: var(--bu-mint);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Chip: a label, not a button. */
+.bu-chip {
+  display: inline-block;
+  padding: var(--bu-space-1) var(--bu-space-3);
+  background: var(--bu-mint);
+  border: var(--bu-border);
+  border-radius: var(--bu-radius-pill);
+  font-size: var(--bu-text-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bu-chip--plain { background: var(--bu-paper); border-width: var(--bu-stroke-thin); }
+
+/* Header */
+.bu-header { position: sticky; top: 0; z-index: 50; border-bottom: var(--bu-border); background: var(--bu-paper); transition: transform 0.25s ease; }
+/* menu.js hides the header while scrolling down and brings it back on any scroll up. */
+.bu-header.is-hidden { transform: translateY(calc(-100% - 4px)); }
+html { scroll-padding-top: 7rem; }   /* keyboard focus never lands under the header */
+/* Long words and addresses at 200% text: break inside grid and flex children too (re-review) */
+h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywhere; hyphens: auto; }
+.bu-split > *, .bu-cards > *, .bu-card > *, .bu-stack > *, .bu-pair > *, .bu-hero__grid > *, .bu-service__top > *, .bu-status > * { min-width: 0; }
+
+/* Back to top: menu.js adds it; past the first screen and a half it shows while scrolling up, hides while scrolling down. */
+.bu-top {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); z-index: 40;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--bu-top-lift, 0px));   /* menu.js lifts it above the footer */
+  display: inline-flex; align-items: center; gap: var(--bu-space-2); min-height: 48px; padding: 0 var(--bu-space-4);
+  background: var(--bu-paper); color: var(--bu-ink); border: var(--bu-border); border-radius: var(--bu-radius-pill);
+  box-shadow: var(--bu-shadow-sm); font-weight: 700; text-decoration: none;
+  opacity: 0; visibility: hidden; transform: translateY(0.5rem); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.bu-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.bu-top:hover { background: var(--bu-mint); }
+.bu-top span { font-size: 1.2em; line-height: 1; }
+.bu-header__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--bu-space-4);
+  min-height: 4.5rem; padding-block: var(--bu-space-2);
+}
+.bu-logo { display: block; line-height: 0; flex: none; }
+.bu-logo img { height: 2.75rem; width: auto; }
+.bu-menu-btn {
+  display: none;
+  min-height: 44px; min-width: 44px; padding: 0 var(--bu-space-4);
+  font: 700 var(--bu-text-ui)/1 var(--bu-font);
+  color: var(--bu-ink); background: var(--bu-mint);
+  border: var(--bu-border); border-radius: var(--bu-radius-sm);
+  box-shadow: var(--bu-shadow-sm);
+  cursor: pointer;
+}
+.bu-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bu-space-1); }
+.bu-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--bu-space-3);
+  font-weight: 600; text-decoration: none; border-radius: var(--bu-radius-sm);
+}
+.bu-nav a:hover { background: var(--bu-mint-tint); }
+.bu-nav a[aria-current="page"], .bu-nav a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--bu-mint); text-underline-offset: 0.35em; }
+
+@media (min-width: 64em) {
+  .bu-logo img { height: 3.75rem; }
+  .bu-header__bar { min-height: 6rem; }
+}
+
+/* Small screens with JS: collapse the nav behind the Menu button.
+   Without JS the nav simply shows, wrapped under the logo. */
+@media (max-width: 63.99em) {
+  .js .bu-menu-btn { display: inline-flex; align-items: center; }
+  .js .bu-nav { display: none; }
+  .js .bu-nav.is-open { display: block; }
+  .bu-header__bar { flex-wrap: wrap; }
+  .bu-nav { flex-basis: 100%; padding-bottom: var(--bu-space-3); }
+  .bu-nav ul { flex-direction: column; gap: 0; }
+  .bu-nav li + li { border-top: var(--bu-stroke-thin) solid var(--bu-ink); }
+  .bu-nav a { width: 100%; min-height: 52px; padding: 0 var(--bu-space-1); font-size: var(--bu-text); }
+}
+
+/* Buttons: the only things with a hard shadow, besides one featured item per screen. */
+.bu-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--bu-space-2);
+  min-height: 3.5rem; padding: var(--bu-space-2) var(--bu-space-6);
+  font: 700 var(--bu-text)/1.2 var(--bu-font);
+  text-decoration: none; text-align: center;
+  color: var(--bu-ink); background: var(--bu-paper);
+  border: var(--bu-border); border-radius: var(--bu-radius-btn);
+  box-shadow: var(--bu-shadow);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.bu-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--bu-shadow-hover); }
+.bu-btn:active { transform: translate(4px, 4px); box-shadow: var(--bu-shadow-pressed); }
+.bu-btn--primary { color: var(--bu-paper); background: var(--bu-ink); box-shadow: var(--bu-shadow-orange); }
+.bu-btn--primary:hover { box-shadow: var(--bu-shadow-orange-hover); }
+.bu-btn--primary:active { box-shadow: var(--bu-shadow-orange-pressed); }
+.bu-btn--mint { background: var(--bu-mint); }
+.bu-actions { display: flex; flex-wrap: wrap; gap: var(--bu-space-5); }
+@media (max-width: 35.99em) {
+  .bu-actions { flex-direction: column; }
+  .bu-actions .bu-btn { width: 100%; }
+}
+
+/* Hero */
+.bu-hero { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem) 0 var(--bu-section); }
+.bu-hero__grid { display: grid; gap: var(--bu-space-10); align-items: center; }
+.bu-hero__copy { display: grid; gap: var(--bu-space-6); justify-items: start; min-width: 0; }
+.bu-hero .bu-actions { margin-top: var(--bu-space-2); }
+@media (min-width: 64em) {
+  .bu-hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--bu-space-14); }
+}
+
+/* Stat tiles: links to the section they count. */
+/* auto-fit in rem: with enlarged text the tiles drop to fewer columns instead of spilling (review round 2) */
+.bu-stats { list-style: none; margin: var(--bu-space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--bu-space-4); width: 100%; }
+.bu-stat {
+  display: block; height: 100%; padding: var(--bu-space-3) var(--bu-space-4);
+  text-decoration: none; background: var(--bu-paper);
+  border: var(--bu-border); border-radius: var(--bu-radius);
+  box-shadow: var(--bu-shadow-sm);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.bu-stat--mint { background: var(--bu-mint); }
+.bu-stat strong { display: block; font-size: var(--bu-stat); line-height: 1; font-weight: 800; font-stretch: var(--bu-condensed); font-variant-numeric: tabular-nums; }
+.bu-stat span { display: block; margin-top: var(--bu-space-1); font-size: var(--bu-text-sm); line-height: 1.3; }
+
+/* Photo sticker: a photo with a caption naming the place. Tilt only, no motion. */
+.bu-photo {
+  margin: 0; background: var(--bu-paper);
+  padding: var(--bu-space-2); border: var(--bu-border); border-radius: var(--bu-radius-photo);
+  box-shadow: var(--bu-shadow-lg);
+}
+.bu-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--bu-radius-inner); }
+.bu-photo figcaption { padding: var(--bu-space-2) var(--bu-space-1) 0.1rem; font-size: var(--bu-text-sm); font-weight: 600; line-height: 1.35; }
+.bu-photo--left { transform: rotate(-2.5deg); }
+.bu-photo--right { transform: rotate(2.5deg); }
+.bu-photo--flat { box-shadow: none; transform: none; }
+.bu-photo--mint-shadow { box-shadow: var(--bu-shadow-mint); }
+.bu-hero__photos { display: grid; gap: var(--bu-space-8); padding: 0 var(--bu-space-2) var(--bu-space-3); }
+@media (min-width: 64em) {
+  .bu-hero__photos { position: relative; height: 44rem; padding: 0; }
+  .bu-hero__photos img { aspect-ratio: 16 / 10; }
+  .bu-hero__photos .bu-photo { position: absolute; }
+  .bu-hero__photos .bu-photo:first-child { top: 0; right: 0; width: 76%; }
+  .bu-hero__photos .bu-photo:last-child { bottom: 0; left: 0; width: 62%; }
+}
+@media (max-width: 63.99em) {
+  .bu-hero__photos .bu-photo:first-child { display: none; }
+}
+
+/* Cards: flat by default. Add --featured to the one card per screen that gets the shadow. */
+.bu-cards { display: grid; gap: var(--bu-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.bu-card {
+  display: grid; align-content: start; gap: var(--bu-space-3);
+  padding: var(--bu-space-5); background: var(--bu-paper);
+  border: var(--bu-border); border-radius: var(--bu-radius);
+}
+.bu-card--featured { background: var(--bu-mint); box-shadow: var(--bu-shadow); }
+.bu-card .bu-btn, .bu-card .bu-link { justify-self: start; margin-top: var(--bu-space-1); }
+.bu-step { font-size: var(--bu-text-sm); font-weight: 700; }
+
+/* Text link with an arrow, for card and list actions. */
+.bu-link { font-weight: 700; }   /* display and arrow: review round 3, below */
+
+/* Link list: big rows, used for "Free lessons, three ways" and resources. */
+.bu-linklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--bu-space-3); }
+.bu-linklist a {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--bu-space-4);
+  min-height: 3.5rem; padding: var(--bu-space-2) var(--bu-space-4);
+  font-weight: 700; text-decoration: none;
+  border: var(--bu-border); border-radius: var(--bu-radius-btn); background: var(--bu-paper);
+}
+.bu-linklist a::after { content: "→"; content: "→" / ""; flex: none; }
+.bu-linklist a:hover { background: var(--bu-mint-tint); }
+.bu-linklist small { display: block; font-weight: 400; font-size: var(--bu-text-sm); color: var(--bu-muted); }
+
+/* Split layout: copy beside a photo or list. */
+.bu-split { display: grid; gap: var(--bu-space-10); align-items: center; }
+@media (min-width: 56em) { .bu-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--bu-space-16); } }
+.bu-stack { display: grid; gap: var(--bu-space-5); justify-items: start; }
+
+/* Quote */
+.bu-quote { margin: 0; display: grid; gap: var(--bu-space-3); }
+.bu-quote p { font-size: var(--bu-h2-sm); font-weight: 800; font-stretch: var(--bu-condensed); line-height: 1.05; }
+.bu-quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--bu-space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.bu-quotes li { padding: var(--bu-space-4) var(--bu-space-5); border: var(--bu-border); border-radius: var(--bu-radius); background: var(--bu-paper); }
+.bu-quotes cite { display: block; margin-top: var(--bu-space-2); font-style: normal; font-size: var(--bu-text-sm); color: var(--bu-muted); }
+
+/* Footer: ink ground. The logo's own white keyline carries it on dark. */
+.bu-footer { background: var(--bu-ink); color: var(--bu-paper); padding: var(--bu-space-14) 0 var(--bu-space-8); }
+.bu-footer a { color: var(--bu-paper); }
+.bu-footer :focus-visible { outline-color: var(--bu-mint); }
+.bu-footer__grid { display: grid; gap: var(--bu-space-8); }
+@media (min-width: 56em) { .bu-footer__grid { grid-template-columns: auto 1fr auto; align-items: start; gap: var(--bu-space-12); } }
+.bu-footer .bu-logo img { height: 3.5rem; }
+.bu-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--bu-space-1); }
+.bu-footer li a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--bu-space-2); font-weight: 600; text-decoration: none; }
+.bu-footer li a:hover { text-decoration: underline; }
+.bu-footer__small { margin-top: var(--bu-space-10); padding-top: var(--bu-space-5); border-top: var(--bu-stroke-thin) solid var(--bu-ink-rule); font-size: var(--bu-text-sm); color: var(--bu-on-ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bu-space-2) var(--bu-space-6); }
+.bu-footer__small a { color: var(--bu-on-ink-muted); }
+
+/* Article: flat, one featured callout. */
+.bu-article { max-width: var(--bu-max); margin: 0 auto; padding: var(--bu-space-5) var(--bu-gutter) var(--bu-section); }
+.bu-article > *, .bu-status > * { max-width: var(--bu-column); }
+.bu-breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--bu-space-2); font-size: var(--bu-text-sm); }
+.bu-breadcrumb li + li::before { content: "/"; margin-right: var(--bu-space-2); }
+.bu-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 600; }
+.bu-article__head { display: grid; gap: var(--bu-space-4); justify-items: start; margin: var(--bu-space-1) 0 var(--bu-space-8); }
+.bu-article h2 { margin: var(--bu-space-12) 0 var(--bu-space-4); font-size: var(--bu-h2-sm); }
+.bu-article h3 { margin: 0 0 var(--bu-space-2); }
+.bu-article p + p { margin-top: var(--bu-space-4); }
+.bu-article ul { padding-left: var(--bu-space-5); margin: var(--bu-space-3) 0 0; }
+.bu-article li + li { margin-top: var(--bu-space-2); }
+.bu-article .bu-breadcrumb li { margin: 0; }
+.bu-callout {
+  margin: var(--bu-space-8) var(--bu-space-1); padding: var(--bu-space-5) var(--bu-space-5) var(--bu-space-4);
+  background: var(--bu-mint); border: var(--bu-border); border-radius: var(--bu-radius);
+  box-shadow: var(--bu-shadow); transform: rotate(-1deg);
+}
+.bu-callout p:first-child { font-size: var(--bu-h2-sm); font-weight: 800; font-stretch: var(--bu-condensed); line-height: 1.1; }
+.bu-callout p + p { margin-top: var(--bu-space-2); }
+.bu-note { margin: var(--bu-space-6) 0 0; padding: var(--bu-space-4) var(--bu-space-4); border: var(--bu-border); border-radius: var(--bu-radius); background: var(--bu-mint-tint); }
+.bu-pair { display: grid; gap: var(--bu-space-4); }
+@media (min-width: 40em) { .bu-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Definition rows: wallets and other "name – facts" lists. Stacks at any width. */
+.bu-rows { list-style: none; margin: var(--bu-space-3) 0 0; padding: 0 !important; border-top: var(--bu-border); }
+.bu-rows li { margin: 0 !important; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.15rem var(--bu-space-4); padding: var(--bu-space-3) 0; border-bottom: var(--bu-stroke-thin) solid var(--bu-ink); }
+.bu-rows strong { font-size: var(--bu-h4); }
+.bu-rows span { font-size: var(--bu-text-sm); }
+
+/* Status page */
+.bu-sample {
+  margin: 0; padding: var(--bu-space-3) var(--bu-gutter);
+  background: repeating-linear-gradient(135deg, var(--bu-sample-tint) 0 10px, var(--bu-sample-stripe) 10px 20px);
+  border-bottom: var(--bu-stroke-thin) solid var(--bu-sample); font-size: var(--bu-text-sm); line-height: 1.4;
+}
+.bu-status { max-width: var(--bu-max); margin: 0 auto; padding: var(--bu-space-8) var(--bu-gutter) var(--bu-section); }
+.bu-status__summary { margin-top: var(--bu-space-2); font-size: var(--bu-h1-sm); line-height: 1.22; }
+.u-down { text-decoration: underline solid var(--bu-down); text-decoration-thickness: 0.14em; text-underline-offset: 0.14em; }
+.u-problem { text-decoration: underline wavy var(--bu-problem); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
+.u-maint { text-decoration: underline dashed var(--bu-ink); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
+.bu-status__ok { color: var(--bu-muted); }
+.bu-status__checked { margin-top: var(--bu-space-5); font-size: var(--bu-text-ui); }
+.bu-key {
+  list-style: none; margin: var(--bu-space-5) 0 0; padding: var(--bu-space-4) var(--bu-space-4);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--bu-space-2) var(--bu-space-4);
+  border: var(--bu-border); border-radius: var(--bu-radius-btn);   /* no shadow: it can't be pressed */
+  font-size: var(--bu-text-sm);
+}
+.bu-key li { display: flex; align-items: center; gap: var(--bu-space-2); }
+.bu-group { margin-top: var(--bu-space-10); }
+.bu-group h2, .bu-status__add h2, .bu-status__how h2 { font-size: var(--bu-h2-sm); }
+.bu-status__how .bu-pair { margin-top: var(--bu-space-4); }
+.bu-services { list-style: none; margin: var(--bu-space-2) 0 0; padding: 0; border-top: var(--bu-border); }
+.bu-service { padding: var(--bu-space-4) 0; border-bottom: var(--bu-stroke-thin) solid var(--bu-ink); }
+.bu-service__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--bu-space-1) var(--bu-space-3); }
+.bu-service__state { font-size: var(--bu-text-sm); }
+.bu-service__state--problem { font-weight: 700; color: var(--bu-problem-text); }
+.bu-service__state--down { font-weight: 700; color: var(--bu-down); }
+.bu-service__state--maint { font-weight: 700; }
+.bu-service p { margin-top: var(--bu-space-2); font-size: var(--bu-text-ui); line-height: 1.45; }
+.bu-service a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The 24-hour line: working segment fills, the incident sits at the right (now). */
+.bu-line { margin-top: var(--bu-space-2); display: flex; align-items: center; height: 12px; }
+.bu-line i { display: block; }
+.bu-line .ok { flex: 1; border-bottom: var(--bu-stroke-thin) solid var(--bu-line); }
+.bu-line .down { flex: 0 0 13%; border-bottom: 6px solid var(--bu-down); }
+.bu-line .maint { flex: 0 0 10%; border-bottom: 3px dashed var(--bu-ink); }
+.bu-line .gone { flex: 0 0 10%; border-bottom: 3px dotted var(--bu-muted); }
+.bu-line svg, .bu-key svg { display: block; flex: none; }
+/* Live lines (whats-down.js): every spell is a flex item sized by its duration; trouble never under 12 px */
+.bu-line--live i { min-width: 0; }
+.bu-line--live .warn, .bu-line--live .down, .bu-line--live .maint, .bu-line--live .gone, .bu-line--live .quiet { min-width: 12px; }
+.bu-line .warn { height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8'%3E%3Cpath d='M0 4Q1.75 0 3.5 4T7 4' fill='none' stroke='%23d9700a' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 50% / 7px 8px; }
+.bu-line .quiet { border-bottom: 3px dotted var(--bu-muted); }
+.bu-key[hidden] { display: none; }
+/* Headline names link to their rows; they keep their state's texture on hover */
+.bu-status__summary a { color: inherit; padding-block: 0.1em; }   /* tap area 44 px+ without moving the text */
+.bu-status__summary a:hover { background: var(--bu-mint-tint); }
+.bu-status__summary a.u-down:hover { text-decoration-thickness: 0.14em; }
+.bu-status__summary a.u-problem:hover, .bu-status__summary a.u-maint:hover { text-decoration-thickness: 0.07em; }
+.bu-status__summary a.u-gone:hover { text-decoration-thickness: 0.1em; }
+.bu-status__add { margin-top: var(--bu-space-10); }
+.bu-problems { margin: var(--bu-space-2) 0 0; padding-left: var(--bu-space-5); list-style: disc; font-size: var(--bu-text-ui); line-height: 1.45; }
+.bu-problems li + li { margin-top: var(--bu-space-1); }
+.bu-problems + p { margin-top: var(--bu-space-1); }
+.bu-service:target { background: var(--bu-mint-tint); box-shadow: -0.75rem 0 0 var(--bu-mint-tint), 0.75rem 0 0 var(--bu-mint-tint); }
+.u-gone { text-decoration: underline dotted var(--bu-muted); text-decoration-thickness: 0.1em; text-underline-offset: 0.17em; }
+.bu-swatch { display: block; width: 28px; flex: none; }
+.bu-swatch.ok { border-bottom: var(--bu-stroke-thin) solid var(--bu-line); }
+.bu-swatch.down { border-bottom: 6px solid var(--bu-down); }
+.bu-swatch.maint { border-bottom: 3px dashed var(--bu-ink); }
+.bu-swatch.gone { border-bottom: 3px dotted var(--bu-muted); }
+.bu-status__how { margin-top: var(--bu-space-10); }
+
+/* Campus page */
+.bu-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bu-space-2); }
+/* Two tiles: the lead already says lessons are an hour, so no "60 minutes" tile (round 2 UX 14) */
+.bu-stats--campus { margin-top: var(--bu-space-2); max-width: min(100%, 24rem); }   /* auto-fit from .bu-stats: side by side, stacked with large text */
+/* A screenshot keeps its own shape: no crop. */
+.bu-photo--shot img { aspect-ratio: auto !important; object-fit: contain; }
+.bu-hero--campus .bu-hero__grid { align-items: center; }
+.bu-hero--campus h1 { font-size: var(--bu-h1-sm); }
+.bu-hero--campus .bu-hero__copy { gap: var(--bu-space-5); }
+@media (min-width: 64em) { .bu-hero--campus .bu-hero__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--bu-space-12); } }
+.bu-hero--campus .bu-photo { margin: 0 var(--bu-space-2) var(--bu-space-3); }
+
+/* Numbered steps: the number is a mint disc, so the order reads before the words. */
+.bu-num {
+  display: inline-grid; place-items: center; width: 3rem; height: 3rem;
+  background: var(--bu-mint); border: var(--bu-border); border-radius: 50%;
+  font-size: var(--bu-h3); font-weight: 800; font-stretch: var(--bu-condensed); line-height: 1;
+}
+ol.bu-cards { list-style: none; margin: 0; padding: 0; }
+
+/* Sessions */
+.bu-empty { max-width: var(--bu-column); }
+.bu-session {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--bu-space-2) var(--bu-space-5); align-items: center;
+  padding: var(--bu-space-4) var(--bu-space-4); background: var(--bu-paper); border: var(--bu-border); border-radius: var(--bu-radius);
+}
+.bu-session__date { display: grid; justify-items: center; min-width: 4.5rem; padding: var(--bu-space-2) var(--bu-space-2); border: var(--bu-border); border-radius: var(--bu-radius-sm); background: var(--bu-mint-tint); line-height: 1; }
+.bu-session__date strong { font-size: var(--bu-h2-sm); font-weight: 800; font-stretch: var(--bu-condensed); }
+.bu-session__date span { font-size: var(--bu-text-sm); font-weight: 700; margin-top: 0.15rem; }
+.bu-session__body { display: grid; gap: var(--bu-space-1); min-width: 0; }
+.bu-session__body p { font-size: var(--bu-text-ui); line-height: 1.45; }
+.bu-example { margin-top: var(--bu-space-8); max-width: var(--bu-column); display: grid; gap: var(--bu-space-3); }
+.bu-example > p { font-size: var(--bu-text-sm); font-weight: 700; }
+
+/* Tracks and lessons */
+.bu-tracks { display: grid; gap: var(--bu-space-6); }
+@media (min-width: 60em) { .bu-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.bu-track { padding: 0; overflow: hidden; gap: 0; }
+.bu-track__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bu-space-2) var(--bu-space-4); padding: var(--bu-space-4) var(--bu-space-5); border-bottom: var(--bu-border); background: var(--bu-mint-tint); }
+.bu-track__head h3 { font-size: var(--bu-h2-sm); }
+.bu-lessons { list-style: none; margin: 0; padding: 0; }
+.bu-lesson { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.15rem var(--bu-space-4); padding: var(--bu-space-4) var(--bu-space-5); }
+.bu-lesson + .bu-lesson { border-top: var(--bu-stroke-thin) solid var(--bu-ink); }
+.bu-lesson__n { grid-row: span 2; font-size: var(--bu-h2-sm); font-weight: 800; font-stretch: var(--bu-condensed); line-height: 1; color: var(--bu-ink); font-variant-numeric: tabular-nums; }
+.bu-lesson h4 { margin: 0; font-size: var(--bu-h4); line-height: 1.25; }
+.bu-lesson p { font-size: var(--bu-text-ui); line-height: 1.5; }
+
+@media (max-width: 39.99em) {
+  .bu-session { grid-template-columns: minmax(0, 1fr); }
+  .bu-session__date { display: inline-flex; align-items: baseline; gap: var(--bu-space-2); justify-self: start; padding: var(--bu-space-2) var(--bu-space-3); min-width: 0; }
+  .bu-track__head, .bu-lesson { padding-left: var(--bu-space-4); padding-right: var(--bu-space-4); }
+  .bu-lesson { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: var(--bu-space-2); }
+  .bu-lesson__n { grid-row: auto; font-size: var(--bu-h3); }
+  .bu-lesson p { grid-column: 1 / -1; }
+}
+
+/* Questions: native disclosure rows, no script. */
+.bu-faq { border-top: var(--bu-border); max-width: var(--bu-column); }
+.bu-faq details { border-bottom: var(--bu-stroke-thin) solid var(--bu-ink); }
+.bu-faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--bu-space-4);
+  min-height: 3.5rem; padding: var(--bu-space-3) 0; cursor: pointer; list-style: none;
+  font-size: var(--bu-h4); font-weight: 700; line-height: 1.3;
+}
+.bu-faq summary::-webkit-details-marker { display: none; }
+.bu-faq summary::after {
+  content: "+"; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  border: var(--bu-border); border-radius: 50%; font-size: var(--bu-h3); font-weight: 800; line-height: 1;
+}
+.bu-faq details[open] summary::after { content: "–"; background: var(--bu-mint); }
+.bu-faq details p { padding: 0 0 var(--bu-space-4); max-width: 40em; }
+
+/* Join card: the one featured item on its screen. */
+.bu-join { max-width: var(--bu-column); margin: 0 auto; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); gap: var(--bu-space-4); }
+.bu-join .bu-actions { margin-top: var(--bu-space-2); }
+.bu-join__note { font-size: var(--bu-text-ui); }
+.bu-join__note a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* Long guides and long reads: same flat article, plus steps, code, tables and figures. */
+.bu-byline { font-size: var(--bu-text-sm); color: var(--bu-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--bu-space-4); }
+.bu-byline a { display: inline-flex; align-items: center; min-height: 44px; color: var(--bu-muted); font-weight: 600; }
+.bu-article ol { padding-left: var(--bu-space-6); margin: var(--bu-space-3) 0 0; }
+.bu-article ol ul, .bu-article li > ul { margin-top: var(--bu-space-2); }
+.bu-article h2 .bu-num { width: 2.6rem; height: 2.6rem; font-size: var(--bu-text-lg); margin-right: var(--bu-space-2); vertical-align: 0.15em; }
+.bu-article h2:has(.bu-num) { display: flex; align-items: center; gap: var(--bu-space-2); }
+.bu-article h2:has(.bu-num) .bu-num { margin: 0; flex: none; }
+.bu-article h3 { margin-top: var(--bu-space-8); }
+.bu-article .bu-card h3, .bu-article .bu-card h4 { margin-top: 0; }
+.bu-article .bu-breadcrumb ol { padding: 0; margin: 0; }
+.bu-article .bu-sub { margin: calc(-1 * var(--bu-space-2)) 0 var(--bu-space-4); font-size: var(--bu-text-lg); font-weight: 700; }
+.bu-article hr { border: 0; border-top: var(--bu-border); margin: var(--bu-space-10) 0; }
+.bu-note > p + p { margin-top: var(--bu-space-2); }
+.bu-note__title { font-weight: 800; font-stretch: var(--bu-condensed); font-size: var(--bu-h3); line-height: 1.1; }
+.bu-article code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; font-size: 0.88em; padding: 0.05em 0.3em; background: var(--bu-mint-tint); border: var(--bu-stroke-hair) solid var(--bu-line); border-radius: var(--bu-radius-xs); overflow-wrap: anywhere; }
+
+/* Code block: ink panel with a label bar; menu.js adds the Copy button. Scrolls sideways on its own. */
+.bu-code { margin: var(--bu-space-4) 0 var(--bu-space-5); border: var(--bu-border); border-radius: var(--bu-radius); overflow: hidden; background: var(--bu-ink); }
+.bu-code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bu-space-4); min-height: 52px; padding: 0 var(--bu-space-1) 0 var(--bu-space-4); background: var(--bu-mint); border-bottom: var(--bu-border); font-size: var(--bu-text-sm); font-weight: 700; }
+.bu-copy { min-height: 44px; min-width: 64px; padding: 0 var(--bu-space-3); margin: 0; border: var(--bu-stroke-thin) solid var(--bu-ink); border-radius: var(--bu-radius-sm); background: var(--bu-paper); color: var(--bu-ink); font: inherit; font-weight: 700; cursor: pointer; }
+.bu-copy:hover { background: var(--bu-mint-tint); }
+.bu-code pre { margin: 0; padding: var(--bu-space-4) var(--bu-space-4) var(--bu-space-4); overflow-x: auto; color: var(--bu-paper); font-size: var(--bu-text-sm); line-height: 1.55; tab-size: 2; }
+.bu-code pre:focus-visible { outline: 3px solid var(--bu-mint); outline-offset: -6px; }
+.bu-code code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+/* Tables: a scroll box on phones, never squeezed. */
+.bu-table { margin: var(--bu-space-4) 0 0; overflow-x: auto; border: var(--bu-border); border-radius: var(--bu-radius); }
+.bu-table:focus-visible { outline: 3px solid var(--bu-ink); outline-offset: 3px; }
+.bu-table table { width: 100%; border-collapse: collapse; font-size: var(--bu-text-sm); line-height: 1.4; }
+.bu-table th, .bu-table td { padding: var(--bu-space-3) var(--bu-space-3); text-align: left; vertical-align: top; }
+.bu-table th { background: var(--bu-mint-tint); border-bottom: var(--bu-border); font-weight: 800; white-space: nowrap; }
+.bu-table td { border-top: var(--bu-stroke-hair) solid var(--bu-line); }
+.bu-table tr:first-child td { border-top: 0; }
+.bu-table .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bu-table td:first-child { font-weight: 700; min-width: 9rem; }
+.bu-table a { display: inline-flex; align-items: center; min-height: 44px; }
+.bu-claim { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--bu-muted); }
+.bu-real { font-weight: 800; }
+
+/* Figures in long reads: flat box, title, then the marks, then a caption. */
+.bu-figure { margin: var(--bu-space-6) 0; padding: var(--bu-space-4); border: var(--bu-border); border-radius: var(--bu-radius); }
+.bu-figure > .bu-table { margin-top: var(--bu-space-4); }
+.bu-figure__title { font-weight: 800; font-stretch: var(--bu-condensed); font-size: var(--bu-h3); line-height: 1.15; }
+.bu-figure__sub { margin-top: var(--bu-space-1) !important; font-size: var(--bu-text-sm); color: var(--bu-muted); }
+.bu-figure figcaption { margin-top: var(--bu-space-4); font-size: var(--bu-text-sm); color: var(--bu-muted); }
+.bu-figkey { display: flex; flex-wrap: wrap; gap: var(--bu-space-1) var(--bu-space-5); margin-top: var(--bu-space-3) !important; font-size: var(--bu-text-sm); }
+
+/* Bars: one series in ink, the one bar the text is about in mint. Values are printed, so no hover needed. */
+.bu-bars { list-style: none; margin: var(--bu-space-4) 0 0 !important; padding: 0 !important; display: grid; gap: var(--bu-space-2); }
+.bu-bars li { margin: 0 !important; display: grid; grid-template-columns: 6.5em 1fr 4.5em; align-items: center; gap: var(--bu-space-2); font-size: var(--bu-text-sm); font-variant-numeric: tabular-nums; }
+.bu-bars .v { text-align: right; }
+.bu-bar { display: block; height: 16px; }
+.bu-bar span { display: block; height: 100%; min-width: 3px; background: var(--bu-ink); border-radius: 0 var(--bu-radius-xs) var(--bu-radius-xs) 0; }
+.bu-bars .hl { font-weight: 800; }
+.bu-bars .hl .bu-bar span { background: var(--bu-mint); outline: 2px solid var(--bu-ink); outline-offset: -2px; min-width: 6px; }
+@media (max-width: 29.99em) {
+  .bu-bars li { grid-template-columns: 1fr auto; gap: var(--bu-space-1) var(--bu-space-2); }
+  .bu-bars .bu-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Claim against model: the article's claim hatched, the model solid mint. */
+.bu-compare { list-style: none; margin: var(--bu-space-4) 0 0 !important; padding: 0 !important; display: grid; gap: var(--bu-space-4); }
+.bu-compare li { margin: 0 !important; }
+.bu-compare__label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem var(--bu-space-4); font-size: var(--bu-text-sm); }
+.bu-compare__label strong { overflow-wrap: anywhere; }
+.bu-compare .bu-bar { height: 22px; margin-top: var(--bu-space-1); }
+.bu-compare .bu-bar span { background: var(--bu-mint); border: var(--bu-stroke-thin) solid var(--bu-ink); border-radius: 0 var(--bu-radius-xs) var(--bu-radius-xs) 0; }
+.bu-compare .is-claim .bu-bar span { background: repeating-linear-gradient(45deg, var(--bu-ink) 0 2px, var(--bu-paper) 2px 7px); }
+
+/* Thumbnails of the article under review: each opens full size. */
+.bu-thumbs { list-style: none; margin: var(--bu-space-4) 0 0 !important; padding: 0 !important; display: grid; gap: var(--bu-space-3); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.bu-thumbs li { margin: 0 !important; }
+.bu-thumbs a { display: grid; gap: var(--bu-space-1); font-size: var(--bu-text-sm); text-decoration: none; }
+.bu-thumbs img { width: 100%; height: auto; border: var(--bu-stroke-thin) solid var(--bu-ink); border-radius: var(--bu-radius-sm); background: var(--bu-paper); }
+.bu-thumbs a:hover img { box-shadow: var(--bu-shadow-sm); }
+.bu-thumbs span { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* Method and sources: small print at the end. */
+.bu-method { font-size: var(--bu-text-ui); }
+.bu-method p + p { margin-top: var(--bu-space-3); }
+.bu-sources { list-style: none; padding: 0 !important; font-size: var(--bu-text-sm); }
+.bu-sources li { margin: 0 !important; padding: var(--bu-space-2) 0; border-top: var(--bu-stroke-hair) solid var(--bu-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .bu-btn:hover, .bu-stat:hover { transform: none; }
+  .bu-top { transform: none; }
+}
+
+/* Come and meet us, inside About (Community folded in, Glenn, 7 Dec 2026) */
+.bu-about__meet { margin-top: var(--bu-section); }
+.bu-about__meet > h3 { margin-bottom: var(--bu-space-4); }
+/* the cards sit one level down, under "Come and meet us", but look like every other card heading */
+.bu-about__meet h4 { font-weight: 800; font-stretch: var(--bu-condensed); font-size: var(--bu-h3); line-height: 1.1; margin: 0; text-wrap: balance; }
+.bu-about__meet > .bu-lead { max-width: var(--bu-column); margin-bottom: var(--bu-space-10); }
+
+/* The merchants we've helped (Glenn, 7 Dec 2026: the list came back). Compact: 2 columns on a phone, 4 on desktop. */
+.bu-merchants { margin-top: var(--bu-section); }
+.bu-merchants > h3 { margin-bottom: var(--bu-space-5); }
+.bu-merchants__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--bu-space-5); }
+@media (min-width: 40em) { .bu-merchants__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .bu-merchants__list { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--bu-space-8); } }
+.bu-merchants__list a, .bu-merchants__list span { display: flex; align-items: center; min-height: 44px; padding-block: var(--bu-space-2); font-weight: 600; overflow-wrap: anywhere; }
+.bu-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* What's down?, review round 2: the line reads as a 24-hour track, not as one more rule between rows.
+   Rows part with a hairline instead of an ink rule; the line sits on a pale track with "24 hours ago" and "Now"
+   at each group's head; before our readings began the track stays empty. */
+:root { --bu-hairline: #dcd7d8; --bu-track: #f7f6f6; }   /* track: the orange wave stays above 3:1 on it */   /* decorative only: no text sits on them */
+.bu-services { border-top: var(--bu-stroke-thin) solid var(--bu-ink); }
+.bu-service { padding: var(--bu-space-3) 0 var(--bu-space-2); border-bottom: var(--bu-stroke-hair) solid var(--bu-hairline); }
+.bu-service:last-child { border-bottom: 0; }
+.bu-line { margin-top: var(--bu-space-2); height: 14px; padding: 0 var(--bu-space-1); background: var(--bu-track); border-radius: var(--bu-radius-pill); }
+.bu-line .none { align-self: stretch; }
+.bu-scale { display: flex; justify-content: space-between; margin: var(--bu-space-1) 0 0; font-size: var(--bu-text-sm); color: var(--bu-muted); }
+.bu-scale + .bu-services { margin-top: var(--bu-space-1); }
+.bu-service p { margin-top: var(--bu-space-1); }
+/* The tag is a label, not a button: square corners, thin rule, no pill (brand review) */
+.bu-tag { font-size: var(--bu-text-sm); font-weight: 600; padding: 0 var(--bu-space-1); border: var(--bu-stroke-hair) solid var(--bu-muted); border-radius: var(--bu-radius-xs); vertical-align: 0.1em; }
+.bu-key { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.bu-key .bu-key__wide { grid-column: 1 / -1; display: block; color: var(--bu-muted); }
+.bu-key .bu-key__wide .bu-tag { color: var(--bu-ink); }
+/* The key flows on as few lines as fit (review round 2: it took 190 px of the first phone screen) */
+.bu-key { display: flex; flex-wrap: wrap; gap: var(--bu-space-2) var(--bu-space-5); }
+.bu-key .bu-key__wide { flex-basis: 100%; white-space: normal; }
+.bu-swatch.none { height: 10px; background: var(--bu-track); border: var(--bu-stroke-hair) solid var(--bu-hairline); border-radius: var(--bu-radius-pill); }
+.bu-skip { max-width: calc(100% - 2rem); }
+
+/* Stat tiles flat, the shadow only on hover and keyboard focus (Glenn, 7 Dec 2026: 6–8 hard shadows in the first
+   phone screen was too many). Three tiles on the home page: on two columns the third takes the full row. */
+.bu-stat { box-shadow: none; }
+.bu-stat:hover, .bu-stat:focus-visible { transform: translate(-2px, -2px); box-shadow: var(--bu-shadow-sm); }
+@media (prefers-reduced-motion: reduce) { .bu-stat:hover, .bu-stat:focus-visible { transform: none; } }
+@media (max-width: 47.99em) { .bu-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Two-column board on wide screens (Glenn, 7 Dec 2026). The board leaves the reading column; each group's rows
+   run left to right in two columns, each with its own "24 hours ago / Now" scale. One column below 64em. */
+.bu-scales .bu-scale + .bu-scale { display: none; }
+.bu-scales + .bu-services { margin-top: var(--bu-space-1); }
+@media (min-width: 64em) {
+  .bu-status > #wd-board { max-width: none; }
+  /* Newspaper columns, not a grid: a long problem list doesn't leave a hole beside it, and the reading order
+     (down the left column, then the right) is the same for eyes and screen readers. */
+  .bu-scales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--bu-space-12); }
+  .bu-services { columns: 2; column-gap: var(--bu-space-12); }
+  .bu-service { break-inside: avoid; }
+  .bu-scales .bu-scale + .bu-scale { display: flex; }
+}
+
+/* Shorter home page and one numbered-step pattern (7 Dec 2026, review round 2: UX 9, brand 8, 10, 13).
+   Every numbered sequence on the site is a list with mint discs: merchant steps, PoWBoT, Campus, guides. */
+.bu-steps { list-style: none; margin: var(--bu-space-1) 0 0; padding: 0; display: grid; gap: var(--bu-space-4); width: 100%; }
+.bu-steps .bu-num { width: 2.6rem; height: 2.6rem; font-size: var(--bu-text-lg); }
+.bu-steps > li > div, .bu-steps > li > p { min-width: 0; padding-top: var(--bu-space-1); }
+.bu-steps h3 { font-size: var(--bu-h4); font-weight: 700; line-height: 1.25; margin: 0 0 0.15rem; font-stretch: normal; }
+.bu-steps p { font-size: var(--bu-text); }
+.bu-card .bu-steps { margin-top: var(--bu-space-1); }
+.bu-split--after { margin-top: var(--bu-section); }
+.bu-split--top { align-items: start; }
+.bu-stack > .bu-linklist { width: 100%; }
+.bu-subhead { margin: var(--bu-section) 0 var(--bu-space-5); }
+/* Testimonials: quotes with an ink rule, not three bordered cards */
+.bu-quotes { gap: var(--bu-space-4) var(--bu-space-8); }
+.bu-quotes li { padding: 0.1rem 0 0.1rem var(--bu-space-4); border: 0; border-left: var(--bu-border); border-radius: 0; background: none; }
+/* One contact card with every way in (was three cards: contact, workshops, meetups) */
+.bu-contact { align-self: center; }
+.bu-contact__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--bu-space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+/* Merchant list: the first 8 names, the rest behind "See the other 10 places" */
+.bu-more-list summary { display: inline-flex; align-items: center; gap: var(--bu-space-2); min-height: 44px; margin-top: var(--bu-space-2); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.bu-more-list summary::after { content: "+"; content: "+" / ""; }
+.bu-more-list[open] summary::after { content: "–"; content: "–" / ""; }
+.bu-more-list[open] summary { margin-bottom: var(--bu-space-1); }
+.bu-back { margin-top: var(--bu-space-10); }
+.bu-note--end { margin-top: var(--bu-space-10); }
+/* Hero stickers overlap, the second on top, so they read as stuck onto one surface (brand 10) */
+@media (min-width: 64em) {
+  .bu-hero__photos { height: 34rem; }
+}
+.bu-steps a, .bu-contact a { overflow-wrap: anywhere; }
+/* On phones the Diploma class photo beside "More guides" is the fourth photo in a row of screens: leave it out there */
+@media (max-width: 55.99em) { .bu-split--after > .bu-photo { display: none; } }
+/* Wallet rows: the name goes to the wallet's own site (fake apps in the stores) */
+.bu-rows a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--bu-h4); font-weight: 700; overflow-wrap: anywhere; }
+.bu-rows li { padding-block: var(--bu-space-2); }
+.bu-fine { margin-top: var(--bu-space-3) !important; font-size: var(--bu-text-ui); color: var(--bu-muted); }
+.bu-fine strong { color: var(--bu-ink); }
+/* 200% text on a phone: thumbnails and code bars wrap instead of pushing the page sideways */
+.bu-thumbs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.bu-code__bar { flex-wrap: wrap; }
+.bu-code__bar > * { min-width: 0; overflow-wrap: anywhere; }
+.bu-article a, .bu-sources a { overflow-wrap: anywhere; }
+.bu-card, .bu-note, .bu-steps, .bu-card h3 { overflow-wrap: anywhere; min-width: 0; }
+/* Phones: every wallet row stacks the same way (name, then facts), not only the long ones */
+@media (max-width: 39.99em) { .bu-rows li { flex-direction: column; align-items: flex-start; gap: 0; padding-block: var(--bu-space-1) var(--bu-space-2); } }
+
+/* Review round 3 (7 Dec 2026) */
+/* 1. Steps: the text drops under the disc when large text leaves it no room (it squeezed to one word a line) */
+.bu-steps > li { display: flex; flex-wrap: wrap; gap: var(--bu-space-2) var(--bu-space-4); align-items: flex-start; }
+.bu-steps > li > .bu-num { flex: none; }
+.bu-steps > li > div, .bu-steps > li > p { flex: 1 1 11rem; }
+/* 7. Campus "How a lesson works": the same steps, three across on wide screens */
+@media (min-width: 56em) { .bu-steps--row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bu-space-8); } }
+/* 3. Skip link hidden by its own height, so two lines of large text don't peek out */
+.bu-skip { top: 1rem; transform: translateY(calc(-100% - 1.5rem)); }
+.bu-skip:focus { top: 1rem; transform: none; }
+/* 4. Guide headlines are page headlines, not the home hero */
+.bu-article__head h1 { font-size: var(--bu-h1-sm); }
+
+/* 6. The fake-app warning reads as a warning, not a tip: white, a heavy ink rule on the left; still flat */
+.bu-note--warn { background: var(--bu-paper); border-left-width: calc(3 * var(--bu-stroke)); }
+/* 9. Disclosure: one label per state; no Safari triangle beside the sign */
+.bu-more-list summary::-webkit-details-marker { display: none; }
+.bu-more-list summary { list-style: none; }
+.bu-more-list__open, .bu-more-list[open] .bu-more-list__closed { display: none; }
+.bu-more-list[open] .bu-more-list__open { display: inline; }
+/* 11. Arrow links: the arrow stays after the last word and is never underlined */
+.bu-link { display: inline-block; min-height: 44px; padding-block: var(--bu-space-2); line-height: 1.4; }
+.bu-link::after { content: "→"; content: "→" / ""; display: inline-block; margin-left: var(--bu-space-2); text-decoration: none; }
+/* 12. On phones the About quote sits below the headings around it */
+@media (max-width: 55.99em) { .bu-quote p { font-size: var(--bu-h3); } }
+/* 13. Wallet rows on wider screens: a name column, facts right beside it */
+@media (min-width: 40em) {
+  .bu-rows li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: baseline; gap: 0 var(--bu-space-5); }
+}
+.bu-contact .bu-join__note { color: var(--bu-muted); }
+/* Status rows are headings (h3 under each group's h2) for heading navigation, styled as before (round 2 a11y minor 5) */
+.bu-service__name { font-size: var(--bu-h4); font-weight: 700; }
+/* Shown only when JavaScript runs (the status page's "Loading the latest readings.") */
+html:not(.js) .bu-js-only { display: none; }
+
+/* Review round 4 (7 Dec 2026) */
+/* 2. Large text on a phone: the gutter and box padding stop growing with the text, so words don't break mid-word;
+   the status sentence grows less than body text (WCAG allows it). No change at 100%. */
+:root { --bu-gutter: min(clamp(1.25rem, 0.8rem + 2vw, 2.5rem), 6vw); }
+.bu-card, .bu-note, .bu-callout, .bu-key { padding-inline: min(var(--bu-space-5), 6vw); }
+.bu-article ul, .bu-article ol, .bu-problems { padding-left: min(var(--bu-space-6), 7vw); }
+.bu-status__summary { font-size: min(var(--bu-h1-sm), 12vw); }
+/* 5. Each row's heading carries the state, so a screen reader's list of headings says "Luno: Some problems".
+   The h3 is the row's top line (flex); the name inside it keeps the 19 px list-title look. */
+.bu-service__top { margin: 0; font-size: var(--bu-text); font-weight: 400; font-stretch: normal; line-height: 1.3; }
+.bu-service__top .bu-tag { margin-right: auto; margin-left: calc(var(--bu-space-2) - var(--bu-space-3)); }   /* 8 px from the name, as before */
+.bu-service__top .bu-service__name + .bu-sr + .bu-service__state { margin-left: auto; }
+/* 9. Two columns: every row keeps its hairline, so both columns end the same way */
+@media (min-width: 64em) { .bu-service:last-child { border-bottom: var(--bu-stroke-hair) solid var(--bu-hairline); } }
+
+/* ---------------------------------------------------------------- BEC registration guide (the port, 7 Dec 2026)
+   Screenshot steps: the letter step is the h2 with its mint disc, the numbered sub-step a muted label in the h3.
+   Screenshots sit flat in a hairline frame (guides stay flat); the video keeps its 16:9 box before it loads. */
+.bu-substep { color: var(--bu-muted); font-stretch: var(--bu-condensed); margin-right: var(--bu-space-1); }
+.bu-shot { margin: var(--bu-space-4) 0 0; }
+.bu-shot img { display: block; width: 100%; height: auto; border: var(--bu-stroke-hair) solid var(--bu-hairline); border-radius: var(--bu-radius-inner); }
+.bu-video { margin: var(--bu-space-4) 0 0; aspect-ratio: 16 / 9; border: var(--bu-border); border-radius: var(--bu-radius); overflow: hidden; background: var(--bu-ink); }
+.bu-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.bu-post-example { margin: var(--bu-space-4) 0; padding: var(--bu-space-4) min(var(--bu-space-5), 6vw); border-left: calc(2 * var(--bu-stroke)) solid var(--bu-mint); background: var(--bu-mint-tint); border-radius: 0 var(--bu-radius-inner) var(--bu-radius-inner) 0; overflow-wrap: anywhere; }
+.bu-post-example p + p { margin-top: var(--bu-space-2); }
+/* A long address in running text (bitcoinconfederation.org) breaks rather than pushing the page sideways at 200% text. */
+.bu-article p, .bu-article li { overflow-wrap: break-word; }
+.bu-article ul + p, .bu-article ol + p { margin-top: var(--bu-space-4); }
+
+/* ---------------------------------------------------------------- the live Campus (the port, 7 Dec 2026)
+   mining-deck's engine/campus.js draws the sessions as an ordered list of .bu-session cards, and adds each lesson's
+   length and next date under its about line. */
+.bu-sessions { list-style: none; margin: 0 0 var(--bu-space-6); padding: 0; display: grid; gap: var(--bu-space-4); max-width: var(--bu-column); }
+.bu-sessions:empty { display: none; }
+.bu-countdown { font-variant-numeric: tabular-nums; }
+.bu-lesson__meta { grid-column: 2; color: var(--bu-muted); }
+@media (max-width: 39.99em) { .bu-lesson__meta { grid-column: 1 / -1; } }
+/* hidden always hides, even on cards and lists that set their own display (the Campus's "No open dates" card). */
+[hidden] { display: none !important; }
+/* Track cards run their head and dividers edge to edge: the large-text padding rule for cards above must not reach them. */
+.bu-card.bu-track { padding: 0; }

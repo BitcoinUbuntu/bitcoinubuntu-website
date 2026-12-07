@@ -1,0 +1,260 @@
+// What's down? Reads whats-down.json (written every 5 minutes by whats-down/check.py) and draws the page.
+// Plan: ../../status-wiring.md. Two cases only: fresh readings (up to 15 minutes old), or "We can't check
+// right now" with a plain list of links. Old readings are never shown as current. Without JS the static
+// page stays as it is: the plain list of status pages (build.py --ship), or in the prototype the labelled sample.
+(function () {
+  "use strict";
+  var main = document.getElementById("main");
+  if (!main) return;
+  if (!window.fetch) {                                   // an old browser: say so, the plain list stays (review round 4)
+    var c = document.getElementById("wd-checked");
+    if (c && !document.querySelector(".bu-sample")) c.textContent = "This browser can’t show our live readings. Each company’s own status page is linked below.";
+    return;
+  }
+  var SRC = main.getAttribute("data-source");          // the one address; on the live site, the server's
+  var FRESH_MS = 15 * 60 * 1000;
+  var TIMEOUT_MS = 8000;
+  var POLL_MS = 5 * 60 * 1000;
+  var STATES = {
+    ok: { word: "Working", cls: "" },
+    warn: { word: "Some problems", cls: " bu-service__state--problem", say: "has problems", says: "have problems", u: "u-problem" },
+    down: { word: "Down", cls: " bu-service__state--down", say: "is down", says: "are down", u: "u-down" },
+    maint: { word: "Maintenance", cls: " bu-service__state--maint", say: "has planned maintenance", says: "have planned maintenance", u: "u-maint" },
+    quiet: { word: "Not answering us", cls: "", say: "isn’t answering us", says: "aren’t answering us", u: "u-gone" }
+  };
+  var ORDER = ["down", "warn", "maint", "quiet"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var list = JSON.parse(document.getElementById("wd-services").textContent);   // names and links, from build.py
+
+  var el = {
+    sample: document.querySelector(".bu-sample"),
+    summary: document.getElementById("wd-summary"),
+    checked: document.getElementById("wd-checked"),
+    key: document.getElementById("wd-key"),
+    board: document.getElementById("wd-board")
+  };
+  var data = null, shown = "", skew = 0, waiting = false;
+  function nowMs() { return Date.now() + skew; }   // the server's clock when we know it: a phone's clock can be wrong
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function hm(t) { var d = new Date(t); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
+  function day(t) { var d = new Date(t); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; }
+  function ago(ms) {
+    var m = Math.floor(ms / 60000);
+    return m < 1 ? "just now" : m === 1 ? "1 minute ago" : m + " minutes ago";
+  }
+  function andList(a) {
+    return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  }
+
+  function valid(d) {
+    if (!d || d.version !== 1 || !Array.isArray(d.groups) || !d.services) return false;
+    if (isNaN(Date.parse(d.checked_at))) return false;
+    return d.groups.every(function (g) {
+      return Array.isArray(g.ids) && g.ids.every(function (id) {
+        var s = d.services[id];
+        return s && STATES[s.state] && Array.isArray(s.day);
+      });
+    });
+  }
+
+  function load() {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, TIMEOUT_MS);
+    return fetch(SRC + (SRC.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(),
+                 { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var srv = Date.parse(r.headers.get("Date") || "");   // exposed by the server's CORS headers
+        if (!isNaN(srv)) skew = srv - Date.now();
+        return r.json();
+      })
+      .then(function (d) { if (!valid(d)) throw new Error("shape"); data = d; })
+      .catch(function () { /* keep the last data we had: render() decides whether it's still fresh */ })
+      .then(function () { clearTimeout(timer); render(); });
+  }
+
+  // ---- the 24-hour line: working spells and trouble spells, widths by duration ----
+  function line(s, now) {
+    var start = now - 24 * 3600 * 1000, t = start, out = "";
+    // Time with no trouble spell is "working" once our readings began, and an empty track before that (review
+    // round 2: we didn't look). Spells we know of from the company's own history are drawn either way.
+    var watched = Date.parse(data.watched_from || "");
+    if (isNaN(watched)) watched = start;
+    function bit(cls, a, b) { if (b > a) out += '<i class="' + cls + '" style="flex:' + (b - a) + ' 1 0px"></i>'; }
+    function gap(a, b) { var w = Math.min(Math.max(watched, a), b); bit("none", a, w); bit("ok", w, b); }
+    var segs = s.day.map(function (x) {
+      return { a: Math.max(Date.parse(x.from), start), b: x.to ? Date.parse(x.to) : now, s: x.s };
+    }).filter(function (x) { return x.b > start; }).sort(function (x, y) { return x.a - y.a; });
+    segs.forEach(function (x) {
+      var a = Math.max(x.a, t), b = Math.min(Math.max(x.b, a), now);
+      if (b <= a && x.b < now) return;
+      gap(t, a);
+      out += '<i class="' + x.s + '" style="flex:' + Math.max(b - a, 1) + ' 0 0px"></i>';
+      t = b;
+    });
+    gap(t, now);
+    return out || '<i class="ok" style="flex:1 1 0px"></i>';
+  }
+
+  function sameDay(a, b) { return new Date(a).toISOString().slice(0, 10) === new Date(b).toISOString().slice(0, 10); }
+  function when(t, now) { return (sameDay(t, now) ? "" : "yesterday ") + hm(t); }
+
+  function since(t, now) {
+    if (now - t > 24 * 3600 * 1000) return "Since " + day(t) + ".";
+    return "Since " + when(t, now) + " UTC.";   // "Since 20:00" alone could mean yesterday
+  }
+
+  function row(id, s, now) {
+    var st = STATES[s.state], info = list.services[id] || {};
+    var tag = s.automatic ? ' <span class="bu-tag">automatic</span>' : "";
+    var link = '<a href="' + esc(s.url || info.url) + '">' + esc(s.label || info.label) + "</a>";
+    // Every open problem, each with the company's own start time (Glenn, 7 Dec: the whole picture here,
+    // without going to their page). One problem reads as a sentence; two or more as a short list.
+    var items = (s.state !== "ok" && s.state !== "quiet" && s.problems || []).map(function (q) {
+      return esc(q.text) + (q.since ? " " + since(Date.parse(q.since), now) : "") +
+        (q.until ? " Until " + hm(Date.parse(q.until)) + " UTC." : "");
+    });
+    var text = [];
+    if (items.length === 1) text.push(items[0]);
+    if (s.state === "quiet" && s.note) text.push(esc(s.note));
+    if (s.state === "ok" && s.past) text.push(esc(s.past));
+    var earlier = s.state !== "ok" && s.state !== "quiet" && s.past ? '<p class="bu-muted">' + esc(s.past) + "</p>" : "";
+    if (s.elsewhere && s.elsewhere.length) {
+      text.push(s.state === "ok"
+        ? "Problems reported in " + esc(andList(s.elsewhere)) + "; nothing for South Africa."
+        : "Also problems reported in " + esc(andList(s.elsewhere)) + ".");
+    }
+        var body;
+    if (items.length > 1) {
+      body = '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
+        items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+        (text.length ? "<p>" + text.join(" ") + "</p>" : "") + "<p>" + link + "</p>";
+    } else {                                            // every row links out (Glenn, 7 Dec)
+      body = "<p" + (s.state === "ok" ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>";
+    }
+    body += earlier;
+    return '<li class="bu-service" id="svc-' + esc(id) + '">' +
+      '<h3 class="bu-service__top"><span class="bu-service__name">' + esc(s.name) + "</span>" + tag + '<span class="bu-sr">: </span><span class="bu-service__state' + st.cls + '">' + st.word + "</span></h3>" +
+      '<div class="bu-line bu-line--live" aria-hidden="true">' + line(s, now) + "</div>" + body + "</li>";
+  }
+
+  function plainRow(id) {
+    var info = list.services[id];
+    var tag = info.automatic ? ' <span class="bu-tag">automatic</span>' : "";
+    return '<li class="bu-service"><h3 class="bu-service__top"><span class="bu-service__name">' + esc(info.name) + "</span>" + tag + "</h3>" +
+      '<p><a href="' + esc(info.url) + '">' + esc(info.label) + "</a></p></li>";
+  }
+
+  // Which end of the line is which (review round 2: the line didn't read as a timeline)
+  // Two copies: the second heads the right-hand column on wide screens (Glenn, 7 Dec: two-column board)
+  var SCALE = '<div class="bu-scales" aria-hidden="true">' +
+    '<p class="bu-scale"><span>24 hours ago</span><span>Now</span></p><p class="bu-scale"><span>24 hours ago</span><span>Now</span></p></div>';
+
+  function board(groups, rowFn) {
+    return groups.map(function (g, i) {
+      return '<section class="bu-group" aria-labelledby="g' + (i + 1) + '"><h2 id="g' + (i + 1) + '">' + esc(g.title) + "</h2>" +
+        (rowFn === plainRow ? "" : SCALE) + '<ul class="bu-services">' + g.ids.map(rowFn).join("") + "</ul></section>";
+    }).join("");
+  }
+
+  // Replacing the board under someone's keyboard focus or screen-reader cursor loses their place (review round 2):
+  // while focus is inside it, the new reading waits until focus leaves.
+  // The headline's links count too: they're replaced with the board.
+  function busy() {
+    var f = document.activeElement;
+    return !!f && f !== document.body && (el.board.contains(f) || el.summary.contains(f));
+  }
+  function retry() { setTimeout(function () { if (waiting && !busy()) { waiting = false; render(); } }, 0); }
+  el.board.addEventListener("focusout", retry);
+  el.summary.addEventListener("focusout", retry);
+  var cur = null;   // the reading on screen: while a newer one waits, the text describes this one
+
+  // The empty track only needs a key entry while the lines start part-way (first day)
+  function keyNone(show) {
+    var li = document.getElementById("wd-key-none");
+    if (show && !li) {
+      li = document.createElement("li");
+      li.id = "wd-key-none";
+      li.innerHTML = '<span class="bu-swatch none" aria-hidden="true"></span>Not checked yet';
+      var wide = el.key.querySelector(".bu-key__wide");
+      el.key.insertBefore(li, wide);
+    } else if (!show && li) li.remove();
+  }
+
+  function render() {
+    var now = nowMs();
+    var at = data ? Date.parse(data.checked_at) : NaN;
+    var fresh = data && now - at <= FRESH_MS;
+    if (el.sample) { el.sample.remove(); el.sample = null; }
+    if (fresh) {
+      if (shown !== data.checked_at) {
+        if (shown && shown !== "cant" && busy()) waiting = true;   // same reading drawn later, when focus leaves
+        else { cur = data; shown = data.checked_at; draw(now); }
+      }
+      var cat = Date.parse(cur.checked_at), count = 0, w = Date.parse(cur.watched_from || "");
+      cur.groups.forEach(function (g) { count += g.ids.length; });
+      // Says what the page covers in the first screen (review round 2)
+      el.checked.innerHTML = "We check " + count + " Bitcoin wallets, exchanges and payment services every 5 minutes, on each company's own status page. " +
+        "Last check at <strong>" + hm(cat) + " UTC</strong>, " + ago(now - Math.min(cat, now)) + "." +
+        (w > now - 24 * 3600 * 1000 ? " The lines start at " + when(w, now) + " UTC, when we began checking." : "");
+    } else {
+      if (shown === "cant") return;                       // already showing the list: rebuilding it would drop focus
+      shown = "cant";
+      el.summary.textContent = "We can’t check right now.";
+      el.checked.innerHTML = (data
+        ? "Our last check was at <strong>" + hm(at) + " UTC</strong>" + (now - at > 24 * 3600 * 1000 ? " on " + day(at) : "") + "."
+        : "We couldn’t load our readings.") + " Until we’re back, check each company’s own status page.";
+      el.key.hidden = true;
+      el.board.innerHTML = board(list.groups, plainRow);
+    }
+  }
+
+  function draw(now) {
+    var at = Date.parse(data.checked_at);
+      var ids = [];
+      data.groups.forEach(function (g) { ids = ids.concat(g.ids); });
+      var trouble = ids.filter(function (id) { return data.services[id].state !== "ok"; })
+        .sort(function (a, b) { return ORDER.indexOf(data.services[a].state) - ORDER.indexOf(data.services[b].state); });
+      var working = ids.length - trouble.length, html;
+      if (!trouble.length) {
+        html = "Everything is working.";
+      } else {
+        // One sentence per state, names joined (Glenn, 7 Dec): "Luno, Flutterwave and Cloudflare have problems."
+        // Only the names carry the texture. Past 4 names in one state: the first 3 and "2 others".
+        html = ORDER.map(function (state) {
+          var these = trouble.filter(function (id) { return data.services[id].state === state; })
+            .sort(function (a, b) {                     // alphabetical within a state (Glenn, 7 Dec)
+              return data.services[a].name.localeCompare(data.services[b].name, "en", { sensitivity: "base" });
+            });
+          if (!these.length) return "";
+          var st = STATES[state];
+          var names = (these.length > 4 ? these.slice(0, 3) : these).map(function (id) {
+            return '<a class="' + st.u + '" href="#svc-' + esc(id) + '">' + esc(data.services[id].name) + "</a>";   // jumps to its row (Glenn, 7 Dec)
+          });
+          if (these.length > 4) names.push(these.length - 3 + " others");
+          return andList(names) + " " + (these.length === 1 ? st.say : st.says) + ".";
+        }).filter(Boolean).join(" ");
+        html +=' <span class="bu-status__ok">' + (working === 0 ? "Nothing else is working." :
+          "The other " + working + " " + (working === 1 ? "is" : "are") + " working.") + "</span>";
+      }
+      el.summary.innerHTML = html;
+      el.key.hidden = false;
+      keyNone(Date.parse(data.watched_from || "") > at - 24 * 3600 * 1000);
+      el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
+  }
+
+  // The shipped page starts with a neutral headline and the plain list; say we're loading (review round 4: a static
+  // "Loading" line could stay forever if this script never ran). If the first request hangs where it can't be
+  // aborted, show "We can't check right now" anyway once the timeout has passed.
+  if (!el.sample) el.checked.textContent = "Loading the latest readings.";
+  load();
+  setTimeout(function () { if (!data) render(); }, TIMEOUT_MS + 2000);
+  setInterval(load, POLL_MS);
+  setInterval(render, 60 * 1000);
+})();
