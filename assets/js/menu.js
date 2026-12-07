@@ -78,12 +78,28 @@
     if (logo) logo.focus({ preventScroll: true });
   });
   if (header) header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
+  // A jump to a section (a link to #something on this page, or arriving at one from another page) moves
+  // the page down without the reader scrolling, so the header stays until they scroll themselves
+  // (Glenn, 7 Dec 2026: it vanished straight after a jump from the menu).
+  var pinned = !!location.hash;
+  function pin() { pinned = true; if (header) header.classList.remove("is-hidden"); }
+  function unpin() { pinned = false; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a !== top && a.hash && a.host === location.host && a.pathname === location.pathname) pin();
+  });
+  window.addEventListener("hashchange", pin);
+  ["wheel", "touchmove", "mousedown"].forEach(function (t) { window.addEventListener(t, unpin, { passive: true }); });
+  window.addEventListener("keydown", function (e) {
+    if (/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| |Spacebar)$/.test(e.key) &&
+        !(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"))) unpin();
+  });
   var last = window.scrollY, ticking = false, wantTop = false;
   function update() {
     var y = window.scrollY;
     var menuOpen = menuBtn && menuBtn.getAttribute("aria-expanded") === "true";
     if (header) {
-      if (y < 120 || y < last - 4 || menuOpen) header.classList.remove("is-hidden");
+      if (pinned || y < 120 || y < last - 4 || menuOpen) header.classList.remove("is-hidden");
       else if (y > last + 4) header.classList.add("is-hidden");
     }
     if (y <= window.innerHeight * 1.5) wantTop = false;
