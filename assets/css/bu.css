@@ -658,6 +658,21 @@ ol.bu-cards { list-style: none; margin: 0; padding: 0; }
   /* The key leaves the reading column with the board, so its swatches share one line and the "automatic" note
      fits on one more (Glenn, 7 Dec 2026: no wasted space on the right). The box hugs what's in it. */
   .bu-status > .bu-key { max-width: 100%; width: fit-content; }
+  /* The foot uses the board's two columns too (Glenn, 8 Dec 2026): "Before you trust a flat line" with its two
+     cards stacked on the left, "Run a service we don't check?" on the right. */
+  .bu-status > .bu-status__foot { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--bu-space-12); align-items: start; margin-top: var(--bu-space-10); }
+  .bu-status__foot > * { margin-top: 0; }
+  .bu-status__foot .bu-pair { grid-template-columns: minmax(0, 1fr); }
+  /* The right card starts level with the first card, not the heading (Glenn, 8 Dec 2026): the left section spans
+     two rows of the foot's grid (heading, cards) and the right card sits in the second. Without subgrid it starts
+     at the heading, as before. */
+  @supports (grid-template-rows: subgrid) {
+    .bu-status > .bu-status__foot { grid-template-rows: auto auto; row-gap: var(--bu-space-4); }
+    .bu-status__foot > .bu-status__how { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; }
+    .bu-status__foot .bu-status__how .bu-pair { margin-top: 0; }
+    .bu-status__foot > .bu-status__add { grid-column: 2; grid-row: 2; }
+  }
+  html:not(.js) .bu-status__foot .bu-status__add { grid-column: 1 / -1; grid-row: auto; max-width: var(--bu-column); }   /* no flat-line cards without JS */
   /* Newspaper columns, not a grid: a long problem list doesn't leave a hole beside it, and the reading order
      (down the left column, then the right) is the same for eyes and screen readers. */
   .bu-scales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--bu-space-12); }
