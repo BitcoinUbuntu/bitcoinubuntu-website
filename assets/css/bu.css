@@ -377,23 +377,6 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .u-maint { text-decoration: underline dashed var(--bu-ink); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
 .bu-status__ok { color: var(--bu-muted); }
 .bu-status__checked { margin-top: var(--bu-space-5); font-size: var(--bu-text-ui); }
-/* The country filter (Glenn, 8 Dec 2026): a native select, so phones show their own picker. It sits on the
-   "Last checked" line where there's room, and wraps under it where there isn't (Glenn, 8 Dec); the note
-   under it always takes a line of its own. */
-.bu-status__meta { margin-top: var(--bu-space-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--bu-space-3) var(--bu-space-8); font-size: var(--bu-text-ui); }
-.bu-status__meta > .bu-status__checked { margin: 0; }
-.bu-where { display: contents; }
-.bu-where__pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--bu-space-2) var(--bu-space-3); max-width: 100%; }
-.bu-where label { font-weight: 700; }
-.bu-where select {
-  min-height: 48px; max-width: 100%; padding: 0 var(--bu-space-3);
-  font: 600 var(--bu-text-ui)/1.2 var(--bu-font); color: var(--bu-ink); background: var(--bu-paper);
-  border: var(--bu-border); border-radius: var(--bu-radius-sm); cursor: pointer;
-}
-.bu-where select:hover { background: var(--bu-mint-tint); }
-.bu-where__note { flex-basis: 100%; margin: 0; color: var(--bu-muted); font-size: var(--bu-text-sm); }
-.bu-where__note:empty { display: none; }
-.bu-status.is-static #wd-where, .bu-where[hidden] { display: none; }
 .bu-key {
   list-style: none; margin: var(--bu-space-5) 0 0; padding: var(--bu-space-4) var(--bu-space-4);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--bu-space-2) var(--bu-space-4);
@@ -434,6 +417,8 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-status__summary a.u-problem:hover, .bu-status__summary a.u-maint:hover { text-decoration-thickness: 0.07em; }
 .bu-status__summary a.u-gone:hover { text-decoration-thickness: 0.1em; }
 .bu-status__add { margin-top: var(--bu-space-10); }
+/* Not an endorsement (Glenn, 8 Dec 2026): quiet, after everything else, there with or without JavaScript */
+.bu-status__disclaimer { margin-top: var(--bu-space-10); color: var(--bu-muted); font-size: var(--bu-text-sm); line-height: 1.5; }
 /* Its own section, heading outside the card like "What the lines can't tell you" (Glenn, 8 Dec 2026) */
 .bu-status__add > .bu-card { margin-top: var(--bu-space-4); }
 .bu-problems { margin: var(--bu-space-2) 0 0; padding-left: var(--bu-space-5); list-style: disc; font-size: var(--bu-text-ui); line-height: 1.45; }
