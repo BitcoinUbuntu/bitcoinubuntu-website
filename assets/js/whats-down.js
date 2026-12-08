@@ -9,6 +9,7 @@
   if (!window.fetch) {                                   // an old browser: say so, the plain list stays (review round 4)
     var c = document.getElementById("wd-checked");
     if (c && !document.querySelector(".bu-sample")) c.textContent = "This browser can’t show our live readings. Each company’s own status page is linked below.";
+    if (main.classList.contains("is-loading")) main.className = "bu-status is-static";   // the question, no key (bu.css)
     return;
   }
   var SRC = main.getAttribute("data-source");          // the one address; on the live site, the server's
@@ -210,6 +211,7 @@
       el.key.hidden = true;
       el.board.innerHTML = board(list.groups, plainRow);
     }
+    main.classList.remove("is-loading");                 // the first drawing is done: show it all at once
   }
 
   function draw(now) {

@@ -43,11 +43,11 @@
 </nav>
 </div>
 </header>
-<main id="main" class="bu-status" data-source="https://status.bitcoinubuntu.org/whats-down.json">
+<main id="main" class="bu-status is-loading" data-source="https://status.bitcoinubuntu.org/whats-down.json"><script>setTimeout(function () { var m = document.getElementById("main"); if (m.classList.contains("is-loading")) m.className = "bu-status is-static"; }, 10000)</script>
 <p class="bu-chip">What's down?</p>
-<h1 class="bu-status__summary" id="wd-summary">Is your Bitcoin wallet, exchange or payment service down?</h1>
+<h1 class="bu-status__summary" id="wd-summary"><span class="bu-status__nojs">Is your Bitcoin wallet, exchange or payment service down?</span></h1>
 <p class="bu-status__checked" id="wd-checked"><noscript>This browser can’t show our live readings. Each company’s own status page is linked below.</noscript></p>
-<ul class="bu-key" id="wd-key" hidden aria-label="What the lines mean">
+<ul class="bu-key bu-js-only" id="wd-key" aria-label="What the lines mean">
 <li><span class="bu-swatch ok" aria-hidden="true"></span>Working</li>
 <li><svg aria-hidden="true" width="28" height="8" viewBox="0 0 28 8"><path d="M0 4 Q1.75 0 3.5 4 Q5.25 8 7 4 Q8.75 0 10.5 4 Q12.25 8 14 4 Q15.75 0 17.5 4 Q19.25 8 21 4 Q22.75 0 24.5 4 Q26.25 8 28 4" fill="none" stroke="#d9700a" stroke-width="2"/></svg>Some problems</li>
 <li><span class="bu-swatch down" aria-hidden="true"></span>Down</li>
@@ -71,7 +71,6 @@
 <section class="bu-card"><h3>Companies post problems late</h3><p>A status page only shows what the company has noticed and written up, sometimes after the problem is over. If something isn't working for you and its line is flat, check its own page or ask its support.</p></section>
 <section class="bu-card"><h3>“Not answering us”</h3><p>We tried their status page 3 times and got no reply. That tells you nothing about the service itself, only that we couldn't check.</p></section>
 </div>
-<p class="bu-note">Wallet of Satoshi, Zeus and Coinos don't post written updates, so we read the automatic checks they publish instead. Those rows are marked automatic: they change as soon as a server stops answering, but don't say why.</p>
 </section>
 
 <section class="bu-card bu-status__add" aria-labelledby="add">

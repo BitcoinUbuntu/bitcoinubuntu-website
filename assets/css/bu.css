@@ -363,6 +363,15 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 }
 .bu-status { max-width: var(--bu-max); margin: 0 auto; padding: var(--bu-space-8) var(--bu-gutter) var(--bu-section); }
 .bu-status__summary { margin-top: var(--bu-space-2); font-size: var(--bu-h1-sm); line-height: 1.22; }
+/* With JavaScript the no-JS question never shows: the headline and the "last checked" line hold one line each
+   until the readings fill them, so the page doesn't jump on load (Glenn, 8 Dec 2026). */
+.js .bu-status:not(.is-static) .bu-status__nojs { display: none; }
+.bu-status.is-static #wd-key { display: none; }   /* JavaScript on but no live readings (old browser, script failed) */
+.js .bu-status__summary { min-height: 1.22em; }
+.js .bu-status__checked { min-height: 1lh; }
+/* Until the first reading is drawn (at most about 10 s, then "We can't check right now"), everything under the
+   chip waits unseen, so the headline's length and the live rows appear in place instead of pushing the page. */
+.js .bu-status.is-loading > :not(.bu-chip) { visibility: hidden; }
 .u-down { text-decoration: underline solid var(--bu-down); text-decoration-thickness: 0.14em; text-underline-offset: 0.14em; }
 .u-problem { text-decoration: underline wavy var(--bu-problem); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
 .u-maint { text-decoration: underline dashed var(--bu-ink); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }

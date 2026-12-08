@@ -58,7 +58,7 @@
 })();
 
 // Header: hides while scrolling down, comes back on any scroll up or when focus moves into it.
-// Back to top: past the first screen and a half, it shows while scrolling up, like the header, and
+// Back to top: past the first screen and a half (or halfway down a short page), it shows while scrolling up, like the header, and
 // hides again while scrolling down, so it never sits over the words being read (review round 3:
 // with large text it covered a merchant name and step text).
 (function () {
@@ -102,7 +102,10 @@
       if (pinned || y < 120 || y < last - 4 || menuOpen) header.classList.remove("is-hidden");
       else if (y > last + 4) header.classList.add("is-hidden");
     }
-    if (y <= window.innerHeight * 1.5) wantTop = false;
+    // A screen and a half down, or halfway down a shorter page (Glenn, 8 Dec 2026: What's down? on a big
+    // screen is about three screens tall, so a screen and a half only came at the footer, or never).
+    var far = Math.min(window.innerHeight * 1.5, (document.documentElement.scrollHeight - window.innerHeight) / 2);
+    if (y <= far) wantTop = false;
     else if (y < last - 4) wantTop = true;
     else if (y > last + 4) wantTop = false;
     top.classList.toggle("is-shown", wantTop || document.activeElement === top);
