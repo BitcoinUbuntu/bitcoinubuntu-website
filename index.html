@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://bitcoinubuntu.org/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bitcoin Ubuntu: learn Bitcoin from people who use it every day">
+<meta property="og:image:alt" content="Bitcoin Ubuntu: learn Bitcoin with people who use it every day">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BitcoinUbuntu">
 <meta name="theme-color" content="#5ddec2">
@@ -49,7 +49,7 @@
 <div class="bu-wrap bu-hero__grid">
 <div class="bu-hero__copy">
 <p class="bu-chip">Swellendam, Western Cape</p>
-<h1 id="hero-title">Learn Bitcoin from people who <span class="bu-mark">use&nbsp;it</span> every day.</h1>
+<h1 id="hero-title">Learn Bitcoin with people who <span class="bu-mark">use&nbsp;it</span> every day.</h1>
 <p class="bu-lead">Bitcoin Ubuntu is a volunteer group in Swellendam. We teach Bitcoin for free, online and in a room, and help local shops accept it with free setup and a listing on btcmap.org.</p>
 <div class="bu-actions">
 <a class="bu-btn bu-btn--primary" href="#learn">Start learning</a>
@@ -58,6 +58,7 @@
 <ul class="bu-stats" aria-label="So far">
 <li><a class="bu-stat bu-stat--mint" href="#merchants"><strong>18</strong><span>local businesses</span></a></li>
 <li><a class="bu-stat" href="#powbot"><strong>42</strong><span>projects supported</span></a></li>
+<li><a class="bu-stat" href="whats-down.html"><strong>21</strong><span>services checked on What's down?</span></a></li>
 </ul>
 </div>
 <div class="bu-hero__photos">
@@ -108,7 +109,6 @@
 <li><a href="articles/signet-guide.html"><span>Signet node setup<small>A safe test network for the classroom</small></span></a></li>
 <li><a href="articles/2fa-guide.html"><span>Two-factor login, done properly<small>Guide, now with Telegram and WhatsApp</small></span></a></li>
 <li><a href="articles/physics-forgot-the-facts.html"><span>Mining economics<small>Long read</small></span></a></li>
-<li><a href="whats-down.html"><span>What's down?<small>Is your wallet down? 21 services, checked every 5 minutes</small></span></a></li>
 <li><a href="https://www.youtube.com/@BitcoinUbuntu"><span>Our YouTube channel<small>Workshops and tutorials</small></span></a></li>
 </ul>
 </div>
@@ -150,9 +150,8 @@
 <div class="bu-wrap bu-split">
 <div class="bu-stack">
 <h2 id="powbot-title">PoWBoT and the CBAF</h2>
-<p class="bu-lead">We built PoWBoT, a Telegram bot that checks and rewards real Bitcoin payments for the Circular Bitcoin Africa Fund.</p>
-<p>The Circular Bitcoin Africa Fund (CBAF) is the <a href="https://fbce.io/">Federation of Bitcoin Circular Economies</a>' programme for 42 projects across Africa where people earn and spend in Bitcoin, backed by Bitcoin Beach. We run PoWBoT and give technical support to every CBAF project.</p>
-<p>PoWBoT's payouts led to <a href="https://github.com/BitcoinUbuntu/kesa">Kesa</a>, an open-source tool for paying many people at once over Lightning from your own wallet, built by JigLab.</p>
+<p class="bu-lead">We develop PoWBoT, a Telegram bot that checks and rewards real Bitcoin payments for the Circular Bitcoin Africa Fund.</p>
+<p>The Circular Bitcoin Africa Fund (CBAF) is the <a href="https://fbce.io/">Federation of Bitcoin Circular Economies</a>' programme for 42 projects across Africa where people earn and spend in Bitcoin, backed by Bitcoin Beach. We also give technical support to every CBAF project.</p>
 <a class="bu-btn" href="https://powbot.africa">See the live stats</a>
 </div>
 <div class="bu-card">
@@ -160,13 +159,35 @@
 <ol class="bu-steps">
 <li><span class="bu-num">1</span><p>A project films a Bitcoin payment at a local shop.</p></li>
 <li><span class="bu-num">2</span><p>Reviewers check the video in Telegram.</p></li>
-<li><span class="bu-num">3</span><p>If it is approved, the shop, the project and the reviewer are each paid over Lightning.</p></li>
+<li><span class="bu-num">3</span><p>If it's approved, it's counted on the live dashboard, and the shop, the project and the reviewer each get a small reward over Lightning.</p></li>
 </ol>
 </div>
 </div>
 </section>
 
-<section class="bu-section bu-section--tint" id="about" aria-labelledby="about-title">
+<section class="bu-section bu-section--tint" id="tools" aria-labelledby="tools-title">
+<div class="bu-wrap">
+<div class="bu-section__head">
+<h2 id="tools-title">Free tools we've built</h2>
+</div>
+<div class="bu-cards">
+<article class="bu-card">
+<p class="bu-step">Checked every 5 minutes</p>
+<h3>What's down?</h3>
+<p>Is your Bitcoin wallet, exchange or payment service down, or is it just you? 21 services people use in Africa, each with its last 24 hours.</p>
+<a class="bu-link" href="whats-down.html">See what's down</a>
+</article>
+<article class="bu-card">
+<p class="bu-step">Open source</p>
+<h3>Kesa</h3>
+<p>Pay many people at once over Lightning, straight from your own wallet: Blink, or any wallet with Nostr Wallet Connect. It grew out of paying PoWBoT's rewards. Built by JigLab.</p>
+<a class="bu-link" href="https://github.com/BitcoinUbuntu/kesa">Kesa on GitHub</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="bu-section" id="about" aria-labelledby="about-title">
 <div class="bu-wrap">
 <div class="bu-split bu-split--top">
 <div class="bu-stack">
@@ -189,7 +210,7 @@
 
 <div id="community" class="bu-about__meet">
 <h3 id="community-title">Come and meet us</h3>
-<p class="bu-lead">Meetups in Swellendam and surrounds, workshops for your group, and answers when you message us.</p>
+<p class="bu-lead">Meetups in Swellendam and surrounds, workshops for your group online or in person.</p>
 <div class="bu-split">
 <figure class="bu-photo bu-photo--left">
 <img src="assets/img/bokmakiri.webp" alt="People at a Bitcoin meetup in Bokmakiri bookshop" width="900" height="720" loading="lazy">
