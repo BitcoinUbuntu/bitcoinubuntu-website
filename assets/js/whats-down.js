@@ -142,13 +142,16 @@
         ? "Problems reported in " + esc(andList(s.elsewhere)) + "; nothing for South Africa."
         : "Also problems reported in " + esc(andList(s.elsewhere)) + ".");
     }
-        var body;
+    // Our own line about the service (Spark: the wallets known to run on it, dated), after its problems
+    if (s.about) text.push(esc(s.about));
+    var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
+    var body;
     if (items.length > 1) {
       body = '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
         items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
         (text.length ? "<p>" + text.join(" ") + "</p>" : "") + withReport("<p>" + link + "</p>", info, s.name);
     } else {                                            // every row links out (Glenn, 7 Dec)
-      body = withReport("<p" + (s.state === "ok" ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>", info, s.name);
+      body = withReport("<p" + (quiet ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>", info, s.name);
     }
     body += earlier;
     return '<li class="bu-service" id="svc-' + esc(id) + '">' +
@@ -160,7 +163,7 @@
     var info = list.services[id];
     var tag = info.automatic ? ' <span class="bu-tag">auto</span>' : "";
     return '<li class="bu-service"><h3 class="bu-service__top"><span class="bu-service__name">' + esc(info.name) + "</span>" + tag + "</h3>" +
-      withReport('<p><a href="' + esc(info.url) + '">' + addr(info.label) + "</a></p>", info, info.name) + "</li>";
+      withReport("<p>" + (info.about ? esc(info.about) + " " : "") + '<a href="' + esc(info.url) + '">' + addr(info.label) + "</a></p>", info, info.name) + "</li>";
   }
 
   // Which end of the line is which (review round 2: the line didn't read as a timeline)
