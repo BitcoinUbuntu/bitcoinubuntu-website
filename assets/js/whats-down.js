@@ -32,7 +32,11 @@
     summary: document.getElementById("wd-summary"),
     checked: document.getElementById("wd-checked"),
     key: document.getElementById("wd-key"),
-    board: document.getElementById("wd-board")
+    board: document.getElementById("wd-board"),
+    where: document.getElementById("wd-where"),
+    country: document.getElementById("wd-country"),
+    whereNote: document.getElementById("wd-where-note"),
+    say: document.getElementById("wd-say")
   };
   var data = null, shown = "", skew = 0, waiting = false;
   function nowMs() { return Date.now() + skew; }   // the server's clock when we know it: a phone's clock can be wrong
@@ -51,6 +55,36 @@
   }
   function andList(a) {
     return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  }
+
+  // ---- the country filter (Glenn, 8 Dec 2026) ----
+  // A problem the company names only for other countries is left out; one that names no country counts
+  // everywhere. The checker (check.py, places()) decides which countries a problem names and sends each
+  // country's own state and 24-hour line where it differs. The choice is remembered on this device, and
+  // ?country=za opens the page with it chosen (without changing what this device remembers).
+  var STORE = "wd-country";
+  var NAMES = {};
+  if (el.country) Array.prototype.forEach.call(el.country.options, function (o) { if (o.value) NAMES[o.value] = o.textContent; });
+  function stored() { try { return localStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
+  var country = (function () {
+    var m = /[?&]country=([a-z]{2})(?:&|$)/i.exec(location.search);
+    var c = (m ? m[1] : stored()).toUpperCase();
+    return NAMES[c] ? c : "";
+  })();
+  if (el.country) el.country.value = country;
+
+  function forHere(q) { return !country || !q.where || q.where.indexOf(country) >= 0; }
+  // One service as this country sees it: its own state and line, and only the problems that are for it
+  function view(s) {
+    if (!country) return s;
+    var v = {}, k;
+    for (k in s) v[k] = s[k];
+    (s.local || []).forEach(function (l) {
+      if (l.for.indexOf(country) >= 0) { v.state = l.state; v.since = l.since; v.past = l.past; v.day = l.day; }
+    });
+    v.problems = (s.problems || []).filter(forHere);
+    v.away = (s.problems || []).length - v.problems.length;
+    return v;
   }
 
   function valid(d) {
@@ -111,6 +145,10 @@
     return "Since " + when(t, now) + " UTC.";   // "Since 20:00" alone could mean yesterday
   }
 
+  // A status-page address may break only after a dot, never mid-word: at 360 px with 200% text
+  // "status.walletofsatoshi.com" is wider than the screen (Glenn, 8 Dec 2026)
+  function addr(label) { return esc(label).replace(/\./g, ".<wbr>"); }
+
   // The company's own report link, right-aligned on the status-page line (Glenn, 8 Dec: no extra line)
   function withReport(p, info, name) {
     if (!info.report) return p;
@@ -121,7 +159,7 @@
   function row(id, s, now) {
     var st = STATES[s.state], info = list.services[id] || {};
     var tag = s.automatic ? ' <span class="bu-tag">auto</span>' : "";
-    var link = '<a href="' + esc(s.url || info.url) + '">' + esc(s.label || info.label) + "</a>";
+    var link = '<a href="' + esc(s.url || info.url) + '">' + addr(s.label || info.label) + "</a>";
     // Every open problem, each with the company's own start time (Glenn, 7 Dec: the whole picture here,
     // without going to their page). One problem reads as a sentence; two or more as a short list.
     var items = (s.state !== "ok" && s.state !== "quiet" && s.problems || []).map(function (q) {
@@ -133,12 +171,10 @@
     if (s.state === "quiet" && s.note) text.push(esc(s.note));
     if (s.state === "ok" && s.past) text.push(esc(s.past));
     var earlier = s.state !== "ok" && s.state !== "quiet" && s.past ? '<p class="bu-muted">' + esc(s.past) + "</p>" : "";
-    if (s.elsewhere && s.elsewhere.length) {
-      text.push(s.state === "ok"
-        ? "Problems reported in " + esc(andList(s.elsewhere)) + "; nothing for South Africa."
-        : "Also problems reported in " + esc(andList(s.elsewhere)) + ".");
+    if (s.away) {                                      // left out by the country filter: said, quietly
+      text.push(s.away === 1 ? "1 problem reported only for other countries." : s.away + " problems reported only for other countries.");
     }
-        var body;
+    var body;
     if (items.length > 1) {
       body = '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
         items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
@@ -156,7 +192,7 @@
     var info = list.services[id];
     var tag = info.automatic ? ' <span class="bu-tag">auto</span>' : "";
     return '<li class="bu-service"><h3 class="bu-service__top"><span class="bu-service__name">' + esc(info.name) + "</span>" + tag + "</h3>" +
-      withReport('<p><a href="' + esc(info.url) + '">' + esc(info.label) + "</a></p>", info, info.name) + "</li>";
+      withReport('<p><a href="' + esc(info.url) + '">' + addr(info.label) + "</a></p>", info, info.name) + "</li>";
   }
 
   // Which end of the line is which (review round 2: the line didn't read as a timeline)
@@ -216,6 +252,7 @@
         ? "Our last check was at <strong>" + hm(at) + " UTC</strong>" + (now - at > 24 * 3600 * 1000 ? " on " + day(at) : "") + "."
         : "We couldn’t load our readings.") + " Until we’re back, check each company’s own status page.";
       el.key.hidden = true;
+      if (el.where) el.where.hidden = true;               // nothing to filter in the plain list
       el.board.innerHTML = board(list.groups, plainRow);
     }
     main.classList.remove("is-loading");                 // the first drawing is done: show it all at once
@@ -223,20 +260,21 @@
 
   function draw(now) {
     var at = Date.parse(data.checked_at);
-      var ids = [];
+      var ids = [], sv = {};
       data.groups.forEach(function (g) { ids = ids.concat(g.ids); });
-      var trouble = ids.filter(function (id) { return data.services[id].state !== "ok"; })
-        .sort(function (a, b) { return ORDER.indexOf(data.services[a].state) - ORDER.indexOf(data.services[b].state); });
-      var html;
+      ids.forEach(function (id) { sv[id] = view(data.services[id]); });
+      var trouble = ids.filter(function (id) { return sv[id].state !== "ok"; })
+        .sort(function (a, b) { return ORDER.indexOf(sv[a].state) - ORDER.indexOf(sv[b].state); });
+      var html, place = country ? esc(NAMES[country]) : "";
       if (!trouble.length) {
-        html = "Everything is working.";
+        html = "Everything is working" + (place ? " in " + place : "") + ".";
       } else {
         // One sentence per state, names joined (Glenn, 7 Dec): "Luno, Flutterwave and Cloudflare have problems."
         // Only the names carry the texture. Past 4 names in one state: the first 3 and "2 others".
         html = ORDER.map(function (state) {
-          var these = trouble.filter(function (id) { return data.services[id].state === state; })
+          var these = trouble.filter(function (id) { return sv[id].state === state; })
             .sort(function (a, b) {                     // alphabetical within a state (Glenn, 7 Dec)
-              return data.services[a].name.localeCompare(data.services[b].name, "en", { sensitivity: "base" });
+              return sv[a].name.localeCompare(sv[b].name, "en", { sensitivity: "base" });
             });
           if (!these.length) return "";
           var st = STATES[state];
@@ -247,11 +285,14 @@
           return andList(names) + " " + (these.length === 1 ? st.say : st.says) + ".";
         }).filter(Boolean).join(" ");
         // No "The other 18 are working." after the names (Glenn, 7 Dec 2026: it goes without saying)
+        if (place) html = "In " + place + ": " + html;
       }
       el.summary.innerHTML = html;
       el.key.hidden = false;
+      if (el.where) el.where.hidden = false;
+      if (el.whereNote) el.whereNote.textContent = country ? "Problems a company names only for other countries are left out. Problems that name no country count everywhere." : "";
       keyNone(Date.parse(data.watched_from || "") > at - 24 * 3600 * 1000);
-      el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
+      el.board.innerHTML = board(data.groups, function (id) { return row(id, sv[id], at); });
       if (!drawn) { drawn = true; flash(); }             // opened from a link with #svc-..., before the rows existed
   }
   var drawn = false;
@@ -277,6 +318,25 @@
   el.summary.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#svc-"]');
     if (a && a.getAttribute("href") === location.hash) flash();
+  });
+
+  // Choosing a country redraws at once, remembers it, and puts it in the address so the link can be shared
+  if (el.country) el.country.addEventListener("change", function () {
+    country = NAMES[el.country.value] ? el.country.value : "";
+    try { if (country) localStorage.setItem(STORE, country); else localStorage.removeItem(STORE); } catch (e) { /* private mode */ }
+    if (window.history && history.replaceState) {
+      var q = location.search.replace(/[?&]country=[^&]*/i, "").replace(/^&/, "?");
+      q = country ? (q ? q + "&" : "?") + "country=" + country.toLowerCase() : q;
+      history.replaceState(null, "", location.pathname + q + location.hash);
+    }
+    if (shown && shown !== "cant") {
+      cur = data; shown = data.checked_at; waiting = false;
+      draw(nowMs());
+      if (el.say) {                                       // screen readers hear the new headline once
+        el.say.textContent = "";
+        setTimeout(function () { el.say.textContent = el.summary.textContent; }, 50);
+      }
+    }
   });
 
   if (!el.sample) el.checked.textContent = "Loading the latest readings.";
