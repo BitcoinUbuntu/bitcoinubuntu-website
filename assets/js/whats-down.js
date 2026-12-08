@@ -111,9 +111,16 @@
     return "Since " + when(t, now) + " UTC.";   // "Since 20:00" alone could mean yesterday
   }
 
+  // The company's own report link, right-aligned on the status-page line (Glenn, 8 Dec: no extra line)
+  function withReport(p, info, name) {
+    if (!info.report) return p;
+    return '<div class="bu-service__links">' + p + '<p class="bu-service__report"><a href="' + esc(info.report) +
+      '">Report a problem<span class="bu-sr"> with ' + esc(name) + "</span></a></p></div>";
+  }
+
   function row(id, s, now) {
     var st = STATES[s.state], info = list.services[id] || {};
-    var tag = s.automatic ? ' <span class="bu-tag">automatic</span>' : "";
+    var tag = s.automatic ? ' <span class="bu-tag">auto</span>' : "";
     var link = '<a href="' + esc(s.url || info.url) + '">' + esc(s.label || info.label) + "</a>";
     // Every open problem, each with the company's own start time (Glenn, 7 Dec: the whole picture here,
     // without going to their page). One problem reads as a sentence; two or more as a short list.
@@ -135,9 +142,9 @@
     if (items.length > 1) {
       body = '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
         items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
-        (text.length ? "<p>" + text.join(" ") + "</p>" : "") + "<p>" + link + "</p>";
+        (text.length ? "<p>" + text.join(" ") + "</p>" : "") + withReport("<p>" + link + "</p>", info, s.name);
     } else {                                            // every row links out (Glenn, 7 Dec)
-      body = "<p" + (s.state === "ok" ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>";
+      body = withReport("<p" + (s.state === "ok" ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>", info, s.name);
     }
     body += earlier;
     return '<li class="bu-service" id="svc-' + esc(id) + '">' +
@@ -147,9 +154,9 @@
 
   function plainRow(id) {
     var info = list.services[id];
-    var tag = info.automatic ? ' <span class="bu-tag">automatic</span>' : "";
+    var tag = info.automatic ? ' <span class="bu-tag">auto</span>' : "";
     return '<li class="bu-service"><h3 class="bu-service__top"><span class="bu-service__name">' + esc(info.name) + "</span>" + tag + "</h3>" +
-      '<p><a href="' + esc(info.url) + '">' + esc(info.label) + "</a></p></li>";
+      withReport('<p><a href="' + esc(info.url) + '">' + esc(info.label) + "</a></p>", info, info.name) + "</li>";
   }
 
   // Which end of the line is which (review round 2: the line didn't read as a timeline)

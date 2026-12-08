@@ -797,3 +797,10 @@ html:not(.js) .bu-js-only { display: none; }
 /* What's down?: the status-page link sits close under the service's name (Glenn, 7 Dec 2026). The link keeps a
    44 px tap area through padding, and a matching negative margin stops that padding from pushing the line apart. */
 .bu-service p a { min-height: 0; padding-block: 0.65em; margin-block: -0.65em; }
+/* The company's own "Report a problem" link, right-aligned on the status-page line (Glenn, 8 Dec 2026: no extra
+   line). It sits level with the line's last row of text; when there's no room beside it, it drops below. The link
+   stays inline inside its own p, so its tap padding can't upset the two-column board's balancing. */
+.bu-service__links { display: flex; flex-wrap: wrap; align-items: last baseline; column-gap: var(--bu-space-4); margin-top: var(--bu-space-1); }
+.bu-service__links > p { margin-top: 0; flex: 1 1 8em; max-width: 100%; }
+.bu-service__links > p a { overflow-wrap: break-word; }   /* a status link never splits to make room; the report link drops instead */
+.bu-service__links > .bu-service__report { flex: none; margin-left: auto; font-size: var(--bu-text-sm); }
