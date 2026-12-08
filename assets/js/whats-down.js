@@ -85,7 +85,7 @@
     var start = now - 24 * 3600 * 1000, t = start, out = "";
     // Time with no trouble spell is "working" once our readings began, and an empty track before that (review
     // round 2: we didn't look). Spells we know of from the company's own history are drawn either way.
-    var watched = Date.parse(data.watched_from || "");
+    var watched = Date.parse(s.watched_from || data.watched_from || "");   // a service added later has its own start
     if (isNaN(watched)) watched = start;
     function bit(cls, a, b) { if (b > a) out += '<i class="' + cls + '" style="flex:' + (b - a) + ' 1 0px"></i>'; }
     function gap(a, b) { var w = Math.min(Math.max(watched, a), b); bit("none", a, w); bit("ok", w, b); }
@@ -262,7 +262,8 @@
       }
       el.summary.innerHTML = html;
       el.key.hidden = false;
-      keyNone(Date.parse(data.watched_from || "") > at - 24 * 3600 * 1000);
+      keyNone([data.watched_from].concat(ids.map(function (id) { return data.services[id].watched_from; }))
+        .some(function (w) { return Date.parse(w || "") > at - 24 * 3600 * 1000; }));
       el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
       if (!drawn) { drawn = true; flash(); }             // opened from a link with #svc-..., before the rows existed
   }
