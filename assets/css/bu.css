@@ -417,6 +417,8 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-status__summary a.u-problem:hover, .bu-status__summary a.u-maint:hover { text-decoration-thickness: 0.07em; }
 .bu-status__summary a.u-gone:hover { text-decoration-thickness: 0.1em; }
 .bu-status__add { margin-top: var(--bu-space-10); }
+/* Its own section, heading outside the card like "Before you trust a flat line" (Glenn, 8 Dec 2026) */
+.bu-status__add > .bu-card { margin-top: var(--bu-space-4); }
 .bu-problems { margin: var(--bu-space-2) 0 0; padding-left: var(--bu-space-5); list-style: disc; font-size: var(--bu-text-ui); line-height: 1.45; }
 .bu-problems li + li { margin-top: var(--bu-space-1); }
 .bu-problems + p { margin-top: var(--bu-space-1); }
@@ -668,11 +670,12 @@ ol.bu-cards { list-style: none; margin: 0; padding: 0; }
      at the heading, as before. */
   @supports (grid-template-rows: subgrid) {
     .bu-status > .bu-status__foot { grid-template-rows: auto auto; row-gap: var(--bu-space-4); }
-    .bu-status__foot > .bu-status__how { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; }
-    .bu-status__foot .bu-status__how .bu-pair { margin-top: 0; }
-    .bu-status__foot > .bu-status__add { grid-column: 2; grid-row: 2; }
+    .bu-status__foot > .bu-status__how, .bu-status__foot > .bu-status__add { grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; }
+    .bu-status__foot .bu-status__how .bu-pair, .bu-status__foot .bu-status__add > .bu-card { margin-top: 0; }
+    .bu-status__foot > .bu-status__add { grid-column: 2; }
   }
-  html:not(.js) .bu-status__foot .bu-status__add { grid-column: 1 / -1; grid-row: auto; max-width: var(--bu-column); }   /* no flat-line cards without JS */
+  html:not(.js) .bu-status__foot .bu-status__add { grid-column: 1 / -1; grid-row: auto; display: block; max-width: var(--bu-column); }
+  html:not(.js) .bu-status__foot .bu-status__add > .bu-card { margin-top: var(--bu-space-4); }   /* no flat-line cards without JS */
   /* Newspaper columns, not a grid: a long problem list doesn't leave a hole beside it, and the reading order
      (down the left column, then the right) is the same for eyes and screen readers. */
   .bu-scales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--bu-space-12); }
