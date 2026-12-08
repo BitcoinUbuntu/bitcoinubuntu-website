@@ -807,3 +807,6 @@ html:not(.js) .bu-js-only { display: none; }
 .bu-service__links > p { margin-top: 0; flex: 1 1 8em; max-width: 100%; }
 .bu-service__links > p a { overflow-wrap: break-word; }   /* a status link never splits to make room; the report link drops instead */
 .bu-service__links > .bu-service__report { flex: none; margin-left: auto; font-size: var(--bu-text-sm); }
+/* Grey, so it sits back behind the status-page link (Glenn, 8 Dec 2026); --bu-muted is 7.0:1 on white. Ink on hover. */
+.bu-service__report a { color: var(--bu-muted); text-decoration-thickness: 1px; }
+.bu-service__report a:hover { color: var(--bu-ink); text-decoration-thickness: 2px; }
