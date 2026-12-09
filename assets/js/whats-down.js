@@ -81,20 +81,37 @@
   }
 
   // ---- the 24-hour line: working spells and trouble spells, widths by duration ----
-  // A "some problems" spell is one long vector wave, the key's drawing (7 px a period) run to 2100 px and clipped to
-  // the spell's width. It was a 7 px background tile repeated along the spell, which phones with a pixel ratio like
-  // 2.625 or 3 drew with a notch at every join (Glenn, 9 Dec 2026: "it looks a bit jagged"). Defined once, used per spell.
-  var WAVE = '<svg width="100%" height="8" focusable="false"><use href="#bu-wave" xlink:href="#bu-wave"/></svg>';   // xlink: Safari before 12.1
-  (function () {
-    var d = "M0 4 Q1.75 0 3.5 4";
-    for (var k = 2; k <= 600; k++) d += " T" + 3.5 * k + " 4";
-    var defs = document.createElement("div");
-    defs.setAttribute("aria-hidden", "true");
-    defs.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
-    defs.innerHTML = '<svg width="0" height="0"><defs><path id="bu-wave" d="' + d +
-      '" fill="none" stroke="#d9700a" stroke-width="2"/></defs></svg>';
-    document.body.appendChild(defs);
-  })();
+  // A "some problems" spell is drawn as whole 7 px waves, the key's, and never stretched (Glenn, 9 Dec 2026: "Snap
+  // them"). Each spell's width is snapped to the nearest whole number of waves, two at least, and the working line
+  // beside it takes up the difference (at most 3.5 px, under a 5-minute spell's 12 px minimum). Whole waves: every
+  // spell starts and ends on the line, rising, so 5-minute spells side by side join as one unbroken wave ("5 minutes
+  // on 5 minutes on 5 minutes"). Only a spell nearly as long as the line, which can't grow, is squeezed to fit, by
+  // under 1%. Before this, the same day: waves stretched up to 25% to fit the spell; a long wave clipped mid-curve;
+  // and a 7 px background tile that phones with a pixel ratio like 2.625 or 3 drew with a notch at every join ("it
+  // looks a bit jagged"). fitWaves runs once the rows are laid out, and again when the width changes.
+  var WAVE = '<svg width="100%" height="8" focusable="false" aria-hidden="true">' +
+    '<path fill="none" stroke="#d9700a" stroke-width="2" stroke-linecap="round"/></svg>';
+  function fitWaves() {
+    var ws = el.board.querySelectorAll(".bu-line .warn"), i, w = [];
+    for (i = 0; i < ws.length; i++) {                    // back to the spell's share of the day, then measure
+      if (!ws[i].getAttribute("data-flex")) ws[i].setAttribute("data-flex", ws[i].style.flex);
+      ws[i].style.flex = ws[i].getAttribute("data-flex");
+    }
+    for (i = 0; i < ws.length; i++) w[i] = ws[i].getBoundingClientRect().width;
+    for (i = 0; i < ws.length; i++) if (w[i]) ws[i].style.flex = "0 1 " + 7 * Math.max(2, Math.round(w[i] / 7)) + "px";
+    for (i = 0; i < ws.length; i++) {
+      var x = ws[i].getBoundingClientRect().width;       // 7 px a wave, unless the line couldn't make room
+      if (!x) continue;
+      var n = 2 * Math.max(1, Math.round(x / 7)), h = x / n;   // n half-waves, always even
+      var d = "M0 4 Q" + (h / 2).toFixed(2) + " 0 " + h.toFixed(2) + " 4";
+      for (var k = 2; k <= n; k++) d += " T" + (h * k).toFixed(2) + " 4";
+      ws[i].querySelector("path").setAttribute("d", d);
+    }
+  }
+  var fitting = 0;
+  window.addEventListener("resize", function () {
+    if (!fitting) fitting = requestAnimationFrame(function () { fitting = 0; fitWaves(); });
+  });
 
   function line(s, now) {
     var start = now - 24 * 3600 * 1000, t = start, out = "";
@@ -276,6 +293,7 @@
       keyNone([data.watched_from].concat(ids.map(function (id) { return data.services[id].watched_from; }))
         .some(function (w) { return Date.parse(w || "") > at - 24 * 3600 * 1000; }));
       el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
+      fitWaves();
       if (!drawn) { drawn = true; flash(); }             // opened from a link with #svc-..., before the rows existed
   }
   var drawn = false;

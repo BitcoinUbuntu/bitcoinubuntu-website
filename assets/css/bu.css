@@ -411,8 +411,10 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-line--live .warn, .bu-line--live .down, .bu-line--live .maint, .bu-line--live .gone, .bu-line--live .quiet { min-width: 12px; }
 /* "Some problems": one vector wave per spell, drawn and clipped by whats-down.js (Glenn, 9 Dec 2026: the repeated 7 px
    background tile looked jagged on phones) */
-.bu-line .warn { height: 8px; overflow: hidden; }
-.bu-line .warn svg { display: block; }
+.bu-line .warn { height: 8px; }
+/* Not clipped: the wave is fitted to the spell and ends on the line, and its round ends overlap the next spell's, so
+   spells side by side join without a notch (Glenn, 9 Dec 2026) */
+.bu-line .warn svg { display: block; overflow: visible; }
 .bu-line .quiet { border-bottom: 3px dotted var(--bu-muted); }
 .bu-key[hidden] { display: none; }
 /* Headline names link to their rows; they keep their state's texture on hover */
