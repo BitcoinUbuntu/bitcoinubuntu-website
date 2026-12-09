@@ -146,17 +146,13 @@
     // paragraph of its own so it runs the full width, not squeezed beside "Report a problem" (Glenn, 8 Dec)
     var about = s.about ? '<p class="bu-muted">' + esc(s.about) + "</p>" : "";
     var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
-    var body;
-    if (items.length > 1) {
-      body = '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
-        items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
-        (text.length ? "<p>" + text.join(" ") + "</p>" : "") + about + withReport("<p>" + link + "</p>", info, s.name);
-    } else if (about) {
-      body = (text.length ? "<p>" + text.join(" ") + "</p>" : "") + about +
-        withReport("<p" + (quiet ? ' class="bu-muted"' : "") + ">" + link + "</p>", info, s.name);
-    } else {                                            // every row links out (Glenn, 7 Dec)
-      body = withReport("<p" + (quiet ? ' class="bu-muted"' : "") + ">" + (text.length ? text.join(" ") + " " : "") + link + "</p>", info, s.name);
-    }
+    var muted = quiet ? ' class="bu-muted"' : "";
+    // The problem, note or "Had problems" text gets a paragraph of its own, full width, above the status-page
+    // line, the same as Spark's line (Glenn, 9 Dec: on a phone it was squeezed beside "Report a problem")
+    var body = (items.length > 1 ? '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
+        items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "") +
+      (text.length ? "<p" + muted + ">" + text.join(" ") + "</p>" : "") + about +
+      withReport("<p" + muted + ">" + link + "</p>", info, s.name);   // every row links out (Glenn, 7 Dec)
     body += earlier;
     return '<li class="bu-service" id="svc-' + esc(id) + '">' +
       '<h3 class="bu-service__top"><span class="bu-service__name">' + esc(s.name) + "</span>" + tag + '<span class="bu-sr">: </span><span class="bu-service__state' + st.cls + '">' + st.word + "</span></h3>" +
