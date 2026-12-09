@@ -18,8 +18,9 @@
   --bu-mint-tint: #e6f9f4;  /* quiet section ground */
   --bu-orange: #f7941f;     /* logo orange: primary button shadow, small accents only, never text */
   --bu-muted: #5c5658;      /* secondary text, 7.0:1 on white */
-  --bu-line: #0e7c66;       /* status "working" line: sea green, 5.1:1 on white, 4.8:1 on the track; reads as grey,
-                               not as the red or orange, with deuteranopia and protanopia (Glenn, 9 Dec 2026; was grey #8a8486) */
+  --bu-line: #16917a;       /* status "working" line: light sea green, 3.9:1 on white, 3.6:1 on the track (Glenn, 9 Dec 2026;
+                               grey #8a8486, then sea #0e7c66 "too dark"; leaf #15803d turns the down red's olive for
+                               colour-blind readers). Reads as grey, not red or orange, with deuteranopia and protanopia */
 
   /* Status (status page only) */
   --bu-down: #c2261f;
