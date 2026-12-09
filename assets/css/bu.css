@@ -18,7 +18,8 @@
   --bu-mint-tint: #e6f9f4;  /* quiet section ground */
   --bu-orange: #f7941f;     /* logo orange: primary button shadow, small accents only, never text */
   --bu-muted: #5c5658;      /* secondary text, 7.0:1 on white */
-  --bu-line: #8a8486;       /* status "working" line, 3.6:1 on white */
+  --bu-line: #0e7c66;       /* status "working" line: sea green, 5.1:1 on white, 4.8:1 on the track; reads as grey,
+                               not as the red or orange, with deuteranopia and protanopia (Glenn, 9 Dec 2026; was grey #8a8486) */
 
   /* Status (status page only) */
   --bu-down: #c2261f;
@@ -407,7 +408,10 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 /* Live lines (whats-down.js): every spell is a flex item sized by its duration; trouble never under 12 px */
 .bu-line--live i { min-width: 0; }
 .bu-line--live .warn, .bu-line--live .down, .bu-line--live .maint, .bu-line--live .gone, .bu-line--live .quiet { min-width: 12px; }
-.bu-line .warn { height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8'%3E%3Cpath d='M0 4Q1.75 0 3.5 4T7 4' fill='none' stroke='%23d9700a' stroke-width='2'/%3E%3C/svg%3E") repeat-x 0 50% / 7px 8px; }
+/* "Some problems": one vector wave per spell, drawn and clipped by whats-down.js (Glenn, 9 Dec 2026: the repeated 7 px
+   background tile looked jagged on phones) */
+.bu-line .warn { height: 8px; overflow: hidden; }
+.bu-line .warn svg { display: block; }
 .bu-line .quiet { border-bottom: 3px dotted var(--bu-muted); }
 .bu-key[hidden] { display: none; }
 /* Headline names link to their rows; they keep their state's texture on hover */

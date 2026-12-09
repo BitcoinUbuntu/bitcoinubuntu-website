@@ -81,6 +81,21 @@
   }
 
   // ---- the 24-hour line: working spells and trouble spells, widths by duration ----
+  // A "some problems" spell is one long vector wave, the key's drawing (7 px a period) run to 2100 px and clipped to
+  // the spell's width. It was a 7 px background tile repeated along the spell, which phones with a pixel ratio like
+  // 2.625 or 3 drew with a notch at every join (Glenn, 9 Dec 2026: "it looks a bit jagged"). Defined once, used per spell.
+  var WAVE = '<svg width="100%" height="8" focusable="false"><use href="#bu-wave" xlink:href="#bu-wave"/></svg>';   // xlink: Safari before 12.1
+  (function () {
+    var d = "M0 4 Q1.75 0 3.5 4";
+    for (var k = 2; k <= 600; k++) d += " T" + 3.5 * k + " 4";
+    var defs = document.createElement("div");
+    defs.setAttribute("aria-hidden", "true");
+    defs.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    defs.innerHTML = '<svg width="0" height="0"><defs><path id="bu-wave" d="' + d +
+      '" fill="none" stroke="#d9700a" stroke-width="2"/></defs></svg>';
+    document.body.appendChild(defs);
+  })();
+
   function line(s, now) {
     var start = now - 24 * 3600 * 1000, t = start, out = "";
     // Time with no trouble spell is "working" once our readings began, and an empty track before that (review
@@ -96,7 +111,7 @@
       var a = Math.max(x.a, t), b = Math.min(Math.max(x.b, a), now);
       if (b <= a && x.b < now) return;
       gap(t, a);
-      out += '<i class="' + x.s + '" style="flex:' + Math.max(b - a, 1) + ' 0 0px"></i>';
+      out += '<i class="' + x.s + '" style="flex:' + Math.max(b - a, 1) + ' 0 0px">' + (x.s === "warn" ? WAVE : "") + "</i>";
       t = b;
     });
     gap(t, now);
