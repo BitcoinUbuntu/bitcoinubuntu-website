@@ -294,7 +294,17 @@
         .some(function (w) { return Date.parse(w || "") > at - 24 * 3600 * 1000; }));
       el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
       fitWaves();
-      if (!drawn) { drawn = true; flash(); }             // opened from a link with #svc-..., before the rows existed
+      if (!drawn) { drawn = true; arrive(); }            // opened from a link with #svc-..., before the rows existed
+  }
+  // The browser looks for the #svc-... row as the page opens, before this script has drawn it, so it never scrolls
+  // there (Glenn, 10 Dec 2026: a link to Tando's row opened at the top). Scroll to it now, unless the reader has
+  // already scrolled; html's scroll-padding-top keeps it clear of the header.
+  function arrive() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var r = id.indexOf("svc-") === 0 && document.getElementById(id);
+    if (!r) return;
+    if (window.pageYOffset < 1) r.scrollIntoView();
+    flash();
   }
   var drawn = false;
 
