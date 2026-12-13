@@ -417,6 +417,15 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-line .warn svg { display: block; overflow: visible; }
 .bu-line .quiet { border-bottom: 3px dotted var(--bu-muted); }
 .bu-key[hidden] { display: none; }
+/* Planned maintenance coming up (Glenn, 13 Dec 2026): a short list under "Last checked", each name jumps to its row */
+.bu-planned { margin-top: var(--bu-space-5); font-size: var(--bu-text-ui); }
+.bu-planned[hidden] { display: none; }
+.bu-planned h2 { font-size: var(--bu-text-ui); font-weight: 700; }
+.bu-planned ul { list-style: none; margin: var(--bu-space-1) 0 0; padding: 0; }
+.bu-planned li { line-height: 1.45; padding-block: var(--bu-space-2); }
+/* Inline, so a wrapped line keeps its spacing; the padding gives the 44 px tap area without moving the text */
+.bu-planned a { color: inherit; padding-block: 0.85em; }
+.bu-planned a:hover { background: var(--bu-mint-tint); }
 /* Headline names link to their rows; they keep their state's texture on hover */
 .bu-status__summary a { color: inherit; padding-block: 0.1em; }   /* tap area 44 px+ without moving the text */
 .bu-status__summary a:hover { background: var(--bu-mint-tint); }

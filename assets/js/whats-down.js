@@ -32,7 +32,8 @@
     summary: document.getElementById("wd-summary"),
     checked: document.getElementById("wd-checked"),
     key: document.getElementById("wd-key"),
-    board: document.getElementById("wd-board")
+    board: document.getElementById("wd-board"),
+    planned: document.getElementById("wd-planned")
   };
   var data = null, shown = "", skew = 0, waiting = false;
   function nowMs() { return Date.now() + skew; }   // the server's clock when we know it: a phone's clock can be wrong
@@ -154,6 +155,29 @@
       '">Report a problem<span class="bu-sr"> with ' + esc(name) + "</span></a></p></div>";
   }
 
+  // Planned maintenance a company has announced, starting within a week (Glenn, 13 Dec 2026): when, in UTC.
+  // Some companies give the times only in their own words (Strike): then their words alone.
+  function plannedWhen(p) {
+    if (!p.from) return "";
+    var a = Date.parse(p.from), b = p.until ? Date.parse(p.until) : NaN;
+    return day(a) + ", " + hm(a) + (isNaN(b) ? "" : " to " + (sameDay(a, b) ? "" : day(b) + ", ") + hm(b)) + " UTC";
+  }
+  function plannedLine(p) {
+    var w = plannedWhen(p);
+    return "Planned maintenance" + (w ? " on " + w : "") + ": " + esc(p.text);
+  }
+  function upcoming(ids) {
+    var all = [];
+    ids.forEach(function (id) {
+      (data.services[id].planned || []).forEach(function (p) { all.push({ id: id, p: p }); });
+    });
+    all.sort(function (x, y) {
+      var a = Date.parse(x.p.from || ""), b = Date.parse(y.p.from || "");
+      return (isNaN(a) ? Infinity : a) - (isNaN(b) ? Infinity : b) || x.id.localeCompare(y.id);
+    });
+    return all;
+  }
+
   function row(id, s, now) {
     var st = STATES[s.state], info = list.services[id] || {};
     var tag = s.automatic ? ' <span class="bu-tag">auto</span>' : "";
@@ -177,13 +201,14 @@
     // Our own line about the service (Spark: the wallets known to run on it, dated): after its problems, in a
     // paragraph of its own so it runs the full width, not squeezed beside "Report a problem" (Glenn, 8 Dec)
     var about = s.about ? '<p class="bu-muted">' + esc(s.about) + "</p>" : "";
+    var planned = (s.planned || []).map(function (p) { return '<p class="bu-service__planned">' + plannedLine(p) + "</p>"; }).join("");
     var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
     var muted = quiet ? ' class="bu-muted"' : "";
     // The problem, note or "Had problems" text gets a paragraph of its own, full width, above the status-page
     // line, the same as Spark's line (Glenn, 9 Dec: on a phone it was squeezed beside "Report a problem")
     var body = (items.length > 1 ? '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
         items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "") +
-      (text.length ? "<p" + muted + ">" + text.join(" ") + "</p>" : "") + about +
+      (text.length ? "<p" + muted + ">" + text.join(" ") + "</p>" : "") + planned + about +
       withReport("<p" + muted + ">" + link + "</p>", info, s.name);   // every row links out (Glenn, 7 Dec)
     body += earlier;
     return '<li class="bu-service" id="svc-' + esc(id) + '">' +
@@ -216,11 +241,13 @@
   // The headline's links count too: they're replaced with the board.
   function busy() {
     var f = document.activeElement;
-    return !!f && f !== document.body && (el.board.contains(f) || el.summary.contains(f));
+    return !!f && f !== document.body && (el.board.contains(f) || el.summary.contains(f) ||
+      (!!el.planned && el.planned.contains(f)));
   }
   function retry() { setTimeout(function () { if (waiting && !busy()) { waiting = false; render(); } }, 0); }
   el.board.addEventListener("focusout", retry);
   el.summary.addEventListener("focusout", retry);
+  if (el.planned) el.planned.addEventListener("focusout", retry);
   var cur = null;   // the reading on screen: while a newer one waits, the text describes this one
 
   // The empty track only needs a key entry while the lines start part-way (first day)
@@ -256,6 +283,7 @@
         ? "Our last check was at <strong>" + hm(at) + " UTC</strong>" + (now - at > 24 * 3600 * 1000 ? " on " + day(at) : "") + "."
         : "We couldn’t load our readings.") + " Until we’re back, check each company’s own status page.";
       el.key.hidden = true;
+      if (el.planned) { el.planned.hidden = true; el.planned.innerHTML = ""; }
       el.board.innerHTML = board(list.groups, plainRow);
     }
     main.classList.remove("is-loading");                 // the first drawing is done: show it all at once
@@ -289,6 +317,17 @@
         // No "The other 18 are working." after the names (Glenn, 7 Dec 2026: it goes without saying)
       }
       el.summary.innerHTML = html;
+      // Coming up: every planned maintenance on the board, soonest first, each name jumping to its row
+      var soon = upcoming(ids);
+      if (el.planned) {
+        el.planned.hidden = !soon.length;
+        el.planned.innerHTML = soon.length ? '<h2 id="wd-planned-h">Planned maintenance coming up</h2><ul>' +
+          soon.map(function (x) {
+            var w = plannedWhen(x.p);
+            return '<li><a class="u-maint" href="#svc-' + esc(x.id) + '">' + esc(data.services[x.id].name) + "</a>" +
+              (w ? ", " + w : ": " + esc(x.p.text)) + "</li>";
+          }).join("") + "</ul>" : "";
+      }
       el.key.hidden = false;
       keyNone([data.watched_from].concat(ids.map(function (id) { return data.services[id].watched_from; }))
         .some(function (w) { return Date.parse(w || "") > at - 24 * 3600 * 1000; }));
@@ -326,9 +365,11 @@
     if (e.animationName === "bu-flash") e.target.classList.remove("is-flash");
   });
   window.addEventListener("hashchange", flash);
-  el.summary.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#svc-"]');
-    if (a && a.getAttribute("href") === location.hash) flash();
+  [el.summary, el.planned].forEach(function (box) {
+    if (box) box.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#svc-"]');
+      if (a && a.getAttribute("href") === location.hash) flash();
+    });
   });
 
   if (!el.sample) el.checked.textContent = "Loading the latest readings.";
