@@ -162,20 +162,53 @@
     var a = Date.parse(p.from), b = p.until ? Date.parse(p.until) : NaN;
     return day(a) + ", " + hm(a) + (isNaN(b) ? "" : " to " + (sameDay(a, b) ? "" : day(b) + ", ") + hm(b)) + " UTC";
   }
-  function plannedLine(p) {
-    var w = plannedWhen(p);
-    return "Planned maintenance" + (w ? " on " + w : "") + ": " + esc(p.text);
+  // One company's announcements whose times overlap or touch read as one window (Glenn, 14 Dec: Kraken announced
+  // 08:15-08:30 and 08:16-08:31 for one job, listed twice): earliest start to latest end, their words together.
+  // Untimed ones (Strike's times are in its words) stay one each, after the timed.
+  function windows(ps) {
+    var timed = [], out = [];
+    (ps || []).forEach(function (p) {
+      if (p.from && !isNaN(Date.parse(p.from))) timed.push(p);
+      else out.push({ texts: [p.text] });
+    });
+    timed.sort(function (x, y) { return Date.parse(x.from) - Date.parse(y.from); });
+    var g = null;
+    timed.forEach(function (p) {
+      var a = Date.parse(p.from), b = p.until ? Date.parse(p.until) : a;
+      if (g && a <= g.b) {
+        g.b = Math.max(g.b, b);
+        if (p.until) g.until = new Date(g.b).toISOString();
+        g.texts.push(p.text);
+      } else {
+        g = { from: p.from, until: p.until, b: b, texts: [p.text] };
+        out.splice(out.length - out.filter(function (w) { return !w.from; }).length, 0, g);
+      }
+    });
+    return out;
+  }
+  function words(texts) {              // “A” and “B”. : each text ends with its own full stop
+    var t = texts.map(function (x, i) { return i < texts.length - 1 ? String(x).replace(/\.$/, "") : x; });
+    return esc(andList(t));
+  }
+  function plannedLine(w) {
+    var when = plannedWhen(w);
+    return "Planned maintenance" + (when ? " on " + when : "") + ": " + words(w.texts);
   }
   function upcoming(ids) {
     var all = [];
     ids.forEach(function (id) {
-      (data.services[id].planned || []).forEach(function (p) { all.push({ id: id, p: p }); });
+      var ws = windows(data.services[id].planned);
+      if (ws.length) all.push({ id: id, ws: ws, at: ws[0].from ? Date.parse(ws[0].from) : Infinity });
     });
-    all.sort(function (x, y) {
-      var a = Date.parse(x.p.from || ""), b = Date.parse(y.p.from || "");
-      return (isNaN(a) ? Infinity : a) - (isNaN(b) ? Infinity : b) || x.id.localeCompare(y.id);
-    });
+    all.sort(function (x, y) { return x.at - y.at || x.id.localeCompare(y.id); });
     return all;
+  }
+  function soonLine(ws) {              // ", 15 Dec, 08:15 to 08:31 UTC and 17 Dec, 10:00 to 11:00 UTC"
+    var whens = ws.filter(function (w) { return w.from; }).map(plannedWhen);
+    var rest = ws.filter(function (w) { return !w.from; }).map(function (w) { return w.texts[0]; });
+    var out = whens.length ? ", " + (whens.length < 3 ? whens.join(" and ")
+      : whens.slice(0, -1).join("; ") + " and " + whens[whens.length - 1]) : "";
+    return out + (rest.length ? (whens.length ? ". Also: " : ": ") + words(rest) : "");
   }
 
   function row(id, s, now) {
@@ -201,7 +234,7 @@
     // Our own line about the service (Spark: the wallets known to run on it, dated): after its problems, in a
     // paragraph of its own so it runs the full width, not squeezed beside "Report a problem" (Glenn, 8 Dec)
     var about = s.about ? '<p class="bu-muted">' + esc(s.about) + "</p>" : "";
-    var planned = (s.planned || []).map(function (p) { return '<p class="bu-service__planned">' + plannedLine(p) + "</p>"; }).join("");
+    var planned = windows(s.planned).map(function (w) { return '<p class="bu-service__planned">' + plannedLine(w) + "</p>"; }).join("");
     var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
     var muted = quiet ? ' class="bu-muted"' : "";
     // The problem, note or "Had problems" text gets a paragraph of its own, full width, above the status-page
@@ -317,15 +350,14 @@
         // No "The other 18 are working." after the names (Glenn, 7 Dec 2026: it goes without saying)
       }
       el.summary.innerHTML = html;
-      // Coming up: every planned maintenance on the board, soonest first, each name jumping to its row
+      // Coming up: one line per company with planned maintenance, soonest first, each name jumping to its row
       var soon = upcoming(ids);
       if (el.planned) {
         el.planned.hidden = !soon.length;
         el.planned.innerHTML = soon.length ? '<h2 id="wd-planned-h">Planned maintenance coming up</h2><ul>' +
           soon.map(function (x) {
-            var w = plannedWhen(x.p);
             return '<li><a class="u-maint" href="#svc-' + esc(x.id) + '">' + esc(data.services[x.id].name) + "</a>" +
-              (w ? ", " + w : ": " + esc(x.p.text)) + "</li>";
+              soonLine(x.ws) + "</li>";
           }).join("") + "</ul>" : "";
       }
       el.key.hidden = false;
