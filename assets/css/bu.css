@@ -373,7 +373,11 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .js .bu-status__checked { min-height: 1lh; }
 /* Until the first reading is drawn (at most about 10 s, then "We can't check right now"), everything under the
    chip waits unseen, so the headline's length and the live rows appear in place instead of pushing the page. */
-.js .bu-status.is-loading > :not(.bu-chip) { visibility: hidden; }
+.js .bu-status.is-loading > :not(.bu-status__name) { visibility: hidden; }
+/* The What's down? logomark beside the chip (Glenn, 13 Dec 2026): the standalone S pair, decorative (alt=""),
+   since the chip says the name. 40 px tall keeps the 100-unit strokes at 4 px. */
+.bu-status__name { display: flex; align-items: center; gap: var(--bu-space-3); margin: 0; }
+.bu-status__mark { display: block; width: auto; height: 2.5rem; flex: none; }
 .u-down { text-decoration: underline solid var(--bu-down); text-decoration-thickness: 0.14em; text-underline-offset: 0.14em; }
 .u-problem { text-decoration: underline wavy var(--bu-problem); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
 .u-maint { text-decoration: underline dashed var(--bu-ink); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
