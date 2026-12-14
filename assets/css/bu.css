@@ -163,7 +163,9 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
   opacity: 0; visibility: hidden; transform: translateY(0.5rem); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
 .bu-top.is-shown { opacity: 1; visibility: visible; transform: none; }
-.bu-top:hover { background: var(--bu-mint); }
+/* Mint on hover only where there's a real pointer: a phone keeps :hover on the last thing tapped, so the button stayed
+   mint after its first tap (Glenn, 14 Dec 2026) */
+@media (hover: hover) { .bu-top:hover { background: var(--bu-mint); } }
 .bu-top span { font-size: 1.2em; line-height: 1; }
 .bu-header__bar {
   display: flex; align-items: center; justify-content: space-between; gap: var(--bu-space-4);
