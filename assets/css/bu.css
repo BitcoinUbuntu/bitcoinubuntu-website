@@ -383,6 +383,11 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .u-maint { text-decoration: underline dashed var(--bu-ink); text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
 .bu-status__ok { color: var(--bu-muted); }
 .bu-status__checked { margin-top: var(--bu-space-5); font-size: var(--bu-text-ui); }
+/* The X account line under "Last checked" (Glenn, 14 Dec 2026): quiet, a plain line, not a button. */
+.bu-status__follow { margin-top: var(--bu-space-2); max-width: 36rem; font-size: var(--bu-text-sm); color: var(--bu-muted); }
+.bu-status__follow strong { color: var(--bu-ink); }
+.bu-status__follow a { color: var(--bu-ink); font-weight: 700; padding-block: 0.95em; text-underline-offset: 0.17em; }   /* tap area 44 px+ without moving the text */
+.bu-status__follow a:hover { text-decoration-thickness: 0.14em; }   /* not a background: the padding would paint over the lines around it */
 .bu-key {
   list-style: none; margin: var(--bu-space-5) 0 0; padding: var(--bu-space-4) var(--bu-space-4);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--bu-space-2) var(--bu-space-4);
