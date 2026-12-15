@@ -124,7 +124,7 @@
     function gap(a, b) { var w = Math.min(Math.max(watched, a), b); bit("none", a, w); bit("ok", w, b); }
     var segs = s.day.map(function (x) {
       return { a: Math.max(Date.parse(x.from), start), b: x.to ? Date.parse(x.to) : now, s: x.s, open: !x.to,
-               since: x.since ? Date.parse(x.since) : NaN, t: x.t };
+               from: Date.parse(x.from), since: x.since ? Date.parse(x.since) : NaN, t: x.t };
     }).filter(function (x) { return x.b > start; }).sort(function (x, y) { return x.a - y.a; });
     segs.forEach(function (x) {
       var a = Math.max(x.a, t), b = Math.min(Math.max(x.b, a), now);
@@ -144,8 +144,11 @@
   function tip(s, x, a, b, now) {
     var st = STATES[x.s];
     if (!st) return "";
-    var from = isNaN(x.since) ? a : Math.min(x.since, a);
-    var head = st.word + (x.open ? " since " + when(from, now) + " UTC" : ", " + when(from, now) + " to " + when(b, now) + " UTC");
+    // The spell's real start, not where the line's 24 hours cut it (live, 15 Dec 2026: Cloudflare's spell from 10 Nov
+    // read "since yesterday 01:53"); older than a day, with its date
+    var from = Math.min(isNaN(x.since) ? Infinity : x.since, isNaN(x.from) ? a : x.from);
+    function at(t) { return now - t > 24 * 3600 * 1000 ? day(t) + ", " + hm(t) : when(t, now); }
+    var head = st.word + (x.open ? " since " + at(from) + " UTC" : ", " + at(from) + " to " + at(b) + " UTC");
     var texts = x.t || (x.open ? (s.problems || []).filter(function (q) { return q.s === x.s; })
       .map(function (q) { return q.text.replace(/^Planned maintenance: /, ""); }) : []);
     return [head].concat(texts).join("\n");
