@@ -63,7 +63,6 @@
 <li>A <a href="https://www.blink.sv/">Blink</a> wallet for Lightning donations</li>
 <li>A BTCPay Server account: you can create one free at <a href="https://pay.btc.aw">pay.btc.aw</a>, run by Bitcoin Aruba</li>
 </ul>
-<p>Good to have too: your project on <a href="https://btcmap.org/communities/add">btcmap.org</a>, and a crowdfunding page on <a href="https://geyser.fund/">geyser.fund</a>.</p>
 
 <h2 id="step-a"><span class="bu-num">A</span> Set up BTCPay Server</h2>
 <p>BTCPay Server takes the donations for you. It is free and open source.</p>
@@ -129,37 +128,22 @@
 <p>Under <strong>Plugins</strong>, choose <strong>Crowdfund</strong>, give it a name and create it.</p>
 <figure class="bu-shot"><img src="assets/img/bec/f3.webp" alt="The Crowdfund plugin being created" width="960" height="525" loading="lazy" decoding="async"></figure>
 <h2 id="step-e"><span class="bu-num">E</span> Set up your crowdfund</h2>
-<p>Set up the crowdfund page so people can give any amount.</p>
+<p>Give your donation page a title and a description.</p>
 <h3><span class="bu-substep">E1</span> Fill in the campaign details</h3>
-<p>Fill in the campaign's title and description.</p>
-<figure class="bu-shot"><img src="assets/img/bec/g1.webp" alt="The crowdfund campaign details form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E2</span> Add a perk</h3>
-<p>Under <strong>Perks</strong>, add a new item.</p>
-<figure class="bu-shot"><img src="assets/img/bec/g2.webp" alt="The Perks section with the add item button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E3</span> Make it a custom amount</h3>
-<p>Give the item the ID <strong>custom amount</strong>, written exactly like that, with a minimum of <strong>0.00000001 BTC</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/g3.webp" alt="The perk form with the ID custom amount and the minimum amount" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E4</span> Save the campaign</h3>
-<p>Save the campaign settings.</p>
-<figure class="bu-shot"><img src="assets/img/bec/g4.webp" alt="The save button on the crowdfund settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E5</span> View your crowdfund page</h3>
+<p>Fill in the campaign's title and description, and click <strong>Save</strong>.</p>
+<figure class="bu-shot"><img src="assets/img/bec/g1.webp" alt="The crowdfund campaign details form, with the Save button" width="960" height="525" loading="lazy" decoding="async"></figure>
+<h3><span class="bu-substep">E2</span> View your crowdfund page</h3>
 <p>Click <strong>View</strong> to open your crowdfund page.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g5.webp" alt="The View button on the crowdfund settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E6</span> Copy the page's address</h3>
+<h3><span class="bu-substep">E3</span> Copy the page's address</h3>
 <p>Copy the full address of your crowdfund page. This is the link you share, so people can donate.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g6.webp" alt="The crowdfund page, ready to copy its address" width="960" height="525" loading="lazy" decoding="async"></figure>
 <h2 id="step-f"><span class="bu-num">F</span> Make Lightning the default</h2>
-<p>Set up checkout so small payments go over Lightning.</p>
-<h3><span class="bu-substep">F1</span> Open Checkout Appearance</h3>
-<p>In BTCPay's settings, open <strong>Checkout Appearance</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/i1.webp" alt="BTCPay's settings menu with Checkout Appearance" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">F2</span> Lightning first, on-chain for bigger amounts</h3>
-<p>Set the default payment method to <strong>BTC-LN</strong> (Lightning). For BTC-CHAIN, choose <strong>Greater than</strong> and enter <strong>0.00021 BTC</strong>: on-chain is then offered only above that amount, and smaller payments use Lightning.</p>
-<figure class="bu-shot"><img src="assets/img/bec/i2.webp" alt="The default payment method set to BTC-LN, and BTC-CHAIN set to greater than 0.00021 BTC" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">F3</span> Save</h3>
-<p>Click <strong>Save</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/i3.webp" alt="The Save button on the Checkout Appearance settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<div class="bu-note"><p><strong>Why:</strong> Lightning suits small payments: they arrive at once and the fees are tiny. On-chain suits bigger amounts, where its security matters most.</p></div>
+<p>Have your donation page open on Lightning.</p>
+<h3><span class="bu-substep">F1</span> Choose Lightning</h3>
+<p>In BTCPay's settings, open <strong>Checkout Appearance</strong>. Set the default payment method to <strong>BTC-LN</strong> (Lightning) and click <strong>Save</strong>.</p>
+<figure class="bu-shot"><img src="assets/img/bec/i2.webp" alt="BTCPay's Checkout Appearance settings, with the default payment method set to BTC-LN" width="960" height="525" loading="lazy" decoding="async"></figure>
+<div class="bu-note"><p><strong>Why:</strong> most donations are small, and Lightning payments arrive at once with tiny fees. Donors can still choose on-chain.</p></div>
 
 <div class="bu-callout"><p>You're done.</p><p>Your project has its own donation page, and can take Bitcoin over Lightning and on-chain.</p></div>
 
