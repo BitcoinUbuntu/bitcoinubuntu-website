@@ -414,12 +414,16 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-line i { display: block; }
 .bu-line .ok { flex: 1; border-bottom: var(--bu-stroke-thin) solid var(--bu-line); }
 .bu-line .down { flex: 0 0 13%; border-bottom: 6px solid var(--bu-down); }
-.bu-line .maint { flex: 0 0 10%; border-bottom: 3px dashed var(--bu-ink); }
+/* Maintenance dashes are drawn, not a dashed border: at the 12 px minimum the browser fitted one dash, so Kraken's
+   25 minutes of maintenance read as a solid tick (Glenn, 15 Dec 2026). 6 px dash, 5 px gap; at least two dashes. */
+.bu-line .maint, .bu-swatch.maint { height: 3px; background: repeating-linear-gradient(to right, var(--bu-ink) 0 6px, transparent 6px 11px); }
+.bu-line .maint { flex: 0 0 10%; }
 .bu-line .gone { flex: 0 0 10%; border-bottom: 3px dotted var(--bu-muted); }
 .bu-line svg, .bu-key svg { display: block; flex: none; }
 /* Live lines (whats-down.js): every spell is a flex item sized by its duration; trouble never under 12 px */
 .bu-line--live i { min-width: 0; }
 .bu-line--live .warn, .bu-line--live .down, .bu-line--live .maint, .bu-line--live .gone, .bu-line--live .quiet { min-width: 12px; }
+.bu-line--live .maint { min-width: 17px; }
 /* "Some problems": one vector wave per spell, drawn and clipped by whats-down.js (Glenn, 9 Dec 2026: the repeated 7 px
    background tile looked jagged on phones) */
 .bu-line .warn { height: 8px; }
@@ -465,7 +469,6 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-swatch { display: block; width: 28px; flex: none; }
 .bu-swatch.ok { border-bottom: var(--bu-stroke-thin) solid var(--bu-line); }
 .bu-swatch.down { border-bottom: 6px solid var(--bu-down); }
-.bu-swatch.maint { border-bottom: 3px dashed var(--bu-ink); }
 .bu-swatch.gone { border-bottom: 3px dotted var(--bu-muted); }
 .bu-status__how { margin-top: var(--bu-space-10); }
 
