@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bitcoin Confederation registration guide – Bitcoin Ubuntu</title>
-<meta name="description" content="Step by step: register your circular economy project on bitcoinconfederation.org and take Bitcoin donations over Lightning and on-chain.">
+<title>Take Bitcoin donations with BTCPay Server and Blink – Bitcoin Ubuntu</title>
+<meta name="description" content="Step by step: set up a free BTCPay Server crowdfund page with Blink, so your circular economy project can take Bitcoin donations over Lightning and on-chain.">
 <link rel="canonical" href="https://bitcoinubuntu.org/bec-guide.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Bitcoin Ubuntu">
 <meta property="og:url" content="https://bitcoinubuntu.org/bec-guide.html">
-<meta property="og:title" content="Bitcoin Confederation registration guide – Bitcoin Ubuntu">
-<meta property="og:description" content="Step by step: register your circular economy project on bitcoinconfederation.org and take Bitcoin donations over Lightning and on-chain.">
+<meta property="og:title" content="Take Bitcoin donations with BTCPay Server and Blink – Bitcoin Ubuntu">
+<meta property="og:description" content="Step by step: set up a free BTCPay Server crowdfund page with Blink, so your circular economy project can take Bitcoin donations over Lightning and on-chain.">
 <meta property="og:image" content="https://bitcoinubuntu.org/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -48,216 +48,126 @@
 <ol>
 <li><a href="index.html#learn">Learn</a></li>
 <li>Guides</li>
-<li aria-current="page">Bitcoin Confederation</li>
+<li aria-current="page">BTCPay Server and Blink</li>
 </ol>
 </nav>
 <div class="bu-article__head">
-<h1>Register your project on the Bitcoin Confederation</h1>
-<p class="bu-chip">Bitcoin Economy Confederation · step by step</p>
-<p class="bu-lead">Set up your circular economy project's profile on <a href="https://bitcoinconfederation.org">bitcoinconfederation.org</a>, with donations over Lightning and on-chain. Follow the steps in order.</p>
+<h1>Take Bitcoin donations with BTCPay Server and Blink</h1>
+<p class="bu-chip">For circular economy projects · step by step</p>
+<p class="bu-lead">Set up a free donation page for your project, so people can give in Bitcoin over Lightning and on-chain. Follow the steps in order.</p>
 </div>
 
 <h2>What you need</h2>
 <ul>
-<li>An account on <a href="https://bitcoinconfederation.org">bitcoinconfederation.org</a> (look in your spam folder for the confirmation email)</li>
 <li>A self-custodial wallet for on-chain donations</li>
 <li>A <a href="https://www.blink.sv/">Blink</a> wallet for Lightning donations</li>
 <li>A BTCPay Server account: you can create one free at <a href="https://pay.btc.aw">pay.btc.aw</a>, run by Bitcoin Aruba</li>
 </ul>
 <p>Good to have too: your project on <a href="https://btcmap.org/communities/add">btcmap.org</a>, and a crowdfunding page on <a href="https://geyser.fund/">geyser.fund</a>.</p>
 
-<h2 id="step-a"><span class="bu-num">A</span> Start your listing</h2>
-<p>Sign in to your Bitcoin Confederation profile and start your circular economy listing.</p>
-<h3><span class="bu-substep">A1</span> Add a listing</h3>
-<p>On your dashboard, click <strong>Add a listing</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/a1.webp" alt="Dashboard with the Add a listing button" width="960" height="525" decoding="async"></figure>
-<h3><span class="bu-substep">A2</span> Choose Circular Economy</h3>
-<p>Choose <strong>Circular Economy</strong> as the listing type.</p>
-<figure class="bu-shot"><img src="assets/img/bec/a2.webp" alt="The listing types, with Circular Economy first" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">A3</span> Fill in your project's details</h3>
-<p>Fill in your project's name, description, location and the other details.</p>
-<figure class="bu-shot"><img src="assets/img/bec/a3.webp" alt="The listing details form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-b"><span class="bu-num">B</span> Add your BTC Map link</h2>
-<p>Link your listing to your area on BTC Map, so people can see where Bitcoin is used near you.</p>
-<h3><span class="bu-substep">B1</span> Find the BTC Map field</h3>
-<p>On your listing, under <strong>Location</strong>, find the <strong>BtcMap URL</strong> field.</p>
-<figure class="bu-shot"><img src="assets/img/bec/b1.webp" alt="The BtcMap URL field under Location on the listing form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">B2</span> Open BTC Map</h3>
-<p>In a new tab, go to <a href="https://btcmap.org">btcmap.org</a> and click <strong>Open Map</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/b2.webp" alt="The BTC Map home page with the Open Map button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">B3</span> Copy your area's map link</h3>
-<p>Move the map to your project's area, so all the shops you work with are in view. Copy the address from your browser's address bar and paste it into the BtcMap URL field.</p>
-<figure class="bu-shot"><img src="assets/img/bec/b3.webp" alt="BTC Map centred on a town, with the address bar marked" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-c"><span class="bu-num">C</span> Set up BTCPay Server</h2>
+<h2 id="step-a"><span class="bu-num">A</span> Set up BTCPay Server</h2>
 <p>BTCPay Server takes the donations for you. It is free and open source.</p>
-<h3><span class="bu-substep">C1</span> Sign in to BTCPay</h3>
+<h3><span class="bu-substep">A1</span> Sign in to BTCPay</h3>
 <p>Go to <a href="https://pay.btc.aw">pay.btc.aw</a>, the free BTCPay Server run by Bitcoin Aruba, and sign in. If you don't have an account yet, click <strong>Create your account</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/c1.webp" alt="The BTCPay Server sign-in page" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">C2</span> Create a store</h3>
+<figure class="bu-shot"><img src="assets/img/bec/c1.webp" alt="The BTCPay Server sign-in page" width="960" height="525" decoding="async"></figure>
+<h3><span class="bu-substep">A2</span> Create a store</h3>
 <p>Create a new store and name it after your project. <strong>Keep the default currency settings.</strong></p>
 <figure class="bu-shot"><img src="assets/img/bec/c2.webp" alt="The create a store form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">C3</span> Set up a wallet</h3>
+<h3><span class="bu-substep">A3</span> Set up a wallet</h3>
 <p>Click <strong>Set up a wallet</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/c3.webp" alt="The store page with the Set up a wallet button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-d"><span class="bu-num">D</span> Connect your on-chain wallet</h2>
+<h2 id="step-b"><span class="bu-num">B</span> Connect your on-chain wallet</h2>
 <p>Connect your self-custodial on-chain wallet to BTCPay with its extended public key (xpub or zpub).</p>
 <div class="bu-note bu-note--warn"><p><strong>Warning:</strong> share only the extended <em>public</em> key (xpub or zpub). Never share your private keys or your recovery words, with anyone.</p></div>
-<h3><span class="bu-substep">D1</span> Connect an existing wallet</h3>
+<h3><span class="bu-substep">B1</span> Connect an existing wallet</h3>
 <p>Choose <strong>Connect an existing wallet</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d1.webp" alt="The Connect an existing wallet option" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">D2</span> Enter an extended public key</h3>
+<h3><span class="bu-substep">B2</span> Enter an extended public key</h3>
 <p>Choose <strong>Enter extended public key</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d2.webp" alt="The Enter extended public key option" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">D3</span> Paste your xpub or zpub</h3>
+<h3><span class="bu-substep">B3</span> Paste your xpub or zpub</h3>
 <p>Paste the extended public key from your self-custodial wallet.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d3.webp" alt="The field for the extended public key" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">D4</span> Check the addresses</h3>
+<h3><span class="bu-substep">B4</span> Check the addresses</h3>
 <p>Check that the addresses BTCPay shows match the ones in your wallet.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d4.webp" alt="BTCPay's list of addresses to compare with your wallet" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">D5</span> Go on to Lightning</h3>
+<h3><span class="bu-substep">B5</span> Go on to Lightning</h3>
 <p>Your wallet settings are saved. In the menu on the left, click <strong>Lightning</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d5.webp" alt="BTCPay's wallet settings, with Lightning in the menu" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">D6</span> Use a custom node</h3>
-<p>Choose <strong>Use custom node</strong>. The connection box is where Blink's connection string goes, in step E6.</p>
+<h3><span class="bu-substep">B6</span> Use a custom node</h3>
+<p>Choose <strong>Use custom node</strong>. The connection box is where Blink's connection string goes, in step C6.</p>
 <figure class="bu-shot"><img src="assets/img/bec/d6.webp" alt="BTCPay's Connect to a Lightning node page, with the connection box" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-e"><span class="bu-num">E</span> Connect Blink for Lightning</h2>
+<h2 id="step-c"><span class="bu-num">C</span> Connect Blink for Lightning</h2>
 <p>Connect your Blink wallet to BTCPay, so you can take Lightning donations.</p>
-<h3><span class="bu-substep">E1</span> Sign in to the Blink dashboard</h3>
+<h3><span class="bu-substep">C1</span> Sign in to the Blink dashboard</h3>
 <p>Go to the <a href="https://dashboard.blink.sv/">Blink dashboard</a> and sign in.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e1.webp" alt="The Blink dashboard sign-in page" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E2</span> Open API Keys</h3>
+<h3><span class="bu-substep">C2</span> Open API Keys</h3>
 <p>Open <strong>API Keys</strong> in the Blink dashboard.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e2.webp" alt="The Blink dashboard menu with API Keys" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E3</span> Create a new API key</h3>
+<h3><span class="bu-substep">C3</span> Create a new API key</h3>
 <p>Create a new API key.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e3.webp" alt="The create API key button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E4</span> Untick Write</h3>
+<h3><span class="bu-substep">C4</span> Untick Write</h3>
 <p>Untick the <strong>Write</strong> permission. BTCPay only needs to read, and that is safer.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e4.webp" alt="The Create API key form, with Write unticked" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E5</span> Copy the BTCPay connection string</h3>
+<h3><span class="bu-substep">C5</span> Copy the BTCPay connection string</h3>
 <p>Copy the BTCPay connection string that Blink gives you.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e5.webp" alt="Blink's BTCPay connection string with a copy button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">E6</span> Paste it and test the connection</h3>
+<h3><span class="bu-substep">C6</span> Paste it and test the connection</h3>
 <p>Go back to the Lightning settings in BTCPay and paste the connection string. Test the connection, to check that BTCPay can reach your Blink wallet.</p>
 <figure class="bu-shot"><img src="assets/img/bec/e6.webp" alt="BTCPay's Lightning settings with the connection string pasted, ready to test" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-f"><span class="bu-num">F</span> Add the Crowdfund plugin</h2>
+<h2 id="step-d"><span class="bu-num">D</span> Add the Crowdfund plugin</h2>
 <p>The Crowdfund plugin gives you a donation page in BTCPay.</p>
-<h3><span class="bu-substep">F1</span> Save the Lightning settings</h3>
+<h3><span class="bu-substep">D1</span> Save the Lightning settings</h3>
 <p>Click <strong>Save</strong> to keep your Lightning connection.</p>
 <figure class="bu-shot"><img src="assets/img/bec/f1.webp" alt="The Save button in BTCPay's Lightning settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">F2</span> Check both wallets are connected</h3>
+<h3><span class="bu-substep">D2</span> Check both wallets are connected</h3>
 <p>Check that your on-chain wallet and your Lightning wallet both show a green light.</p>
 <figure class="bu-shot"><img src="assets/img/bec/f2.webp" alt="BTCPay with both wallets connected" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">F3</span> Create a Crowdfund</h3>
+<h3><span class="bu-substep">D3</span> Create a Crowdfund</h3>
 <p>Under <strong>Plugins</strong>, choose <strong>Crowdfund</strong>, give it a name and create it.</p>
 <figure class="bu-shot"><img src="assets/img/bec/f3.webp" alt="The Crowdfund plugin being created" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-g"><span class="bu-num">G</span> Set up your crowdfund</h2>
+<h2 id="step-e"><span class="bu-num">E</span> Set up your crowdfund</h2>
 <p>Set up the crowdfund page so people can give any amount.</p>
-<h3><span class="bu-substep">G1</span> Fill in the campaign details</h3>
+<h3><span class="bu-substep">E1</span> Fill in the campaign details</h3>
 <p>Fill in the campaign's title and description.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g1.webp" alt="The crowdfund campaign details form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">G2</span> Add a perk</h3>
+<h3><span class="bu-substep">E2</span> Add a perk</h3>
 <p>Under <strong>Perks</strong>, add a new item.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g2.webp" alt="The Perks section with the add item button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">G3</span> Make it a custom amount</h3>
+<h3><span class="bu-substep">E3</span> Make it a custom amount</h3>
 <p>Give the item the ID <strong>custom amount</strong>, written exactly like that, with a minimum of <strong>0.00000001 BTC</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g3.webp" alt="The perk form with the ID custom amount and the minimum amount" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">G4</span> Save the campaign</h3>
+<h3><span class="bu-substep">E4</span> Save the campaign</h3>
 <p>Save the campaign settings.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g4.webp" alt="The save button on the crowdfund settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">G5</span> View your crowdfund page</h3>
+<h3><span class="bu-substep">E5</span> View your crowdfund page</h3>
 <p>Click <strong>View</strong> to open your crowdfund page.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g5.webp" alt="The View button on the crowdfund settings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">G6</span> Copy the page's address</h3>
-<p>Copy the full address of your crowdfund page.</p>
+<h3><span class="bu-substep">E6</span> Copy the page's address</h3>
+<p>Copy the full address of your crowdfund page. This is the link you share, so people can donate.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g6.webp" alt="The crowdfund page, ready to copy its address" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-h"><span class="bu-num">H</span> Fill in the donate tab</h2>
-<p>Add the donation details to your Bitcoin Confederation listing.</p>
-<h3><span class="bu-substep">H1</span> Paste the crowdfund address</h3>
-<p>Go back to your listing and paste the crowdfund address into its field.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h1.webp" alt="The listing's crowdfund address field" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">H2</span> Open BTCPay's settings</h3>
-<p>Go back to BTCPay and click <strong>Settings</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h2.webp" alt="The Settings item in the BTCPay menu" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">H3</span> Copy your store ID</h3>
-<p>Copy your store ID from BTCPay's settings.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h3.webp" alt="BTCPay's settings with the store ID" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">H4</span> Paste the store ID</h3>
-<p>Paste the store ID into your listing.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h4.webp" alt="The listing's store ID field" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">H5</span> Add your donation addresses</h3>
-<p>Add your on-chain address from your self-custodial wallet, and your Lightning address.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h5.webp" alt="The listing's on-chain, Lightning and Liquid address fields" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">H6</span> Add your X profile for now</h3>
-<p>Add your X (Twitter) profile address as a placeholder. You'll swap it for your verification post in step L.</p>
-<figure class="bu-shot"><img src="assets/img/bec/h6.webp" alt="The listing's X field with a profile address as a placeholder" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-i"><span class="bu-num">I</span> Make Lightning the default</h2>
+<h2 id="step-f"><span class="bu-num">F</span> Make Lightning the default</h2>
 <p>Set up checkout so small payments go over Lightning.</p>
-<h3><span class="bu-substep">I1</span> Open Checkout Appearance</h3>
+<h3><span class="bu-substep">F1</span> Open Checkout Appearance</h3>
 <p>In BTCPay's settings, open <strong>Checkout Appearance</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/i1.webp" alt="BTCPay's settings menu with Checkout Appearance" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">I2</span> Lightning first, on-chain for bigger amounts</h3>
+<h3><span class="bu-substep">F2</span> Lightning first, on-chain for bigger amounts</h3>
 <p>Set the default payment method to <strong>BTC-LN</strong> (Lightning). For BTC-CHAIN, choose <strong>Greater than</strong> and enter <strong>0.00021 BTC</strong>: on-chain is then offered only above that amount, and smaller payments use Lightning.</p>
 <figure class="bu-shot"><img src="assets/img/bec/i2.webp" alt="The default payment method set to BTC-LN, and BTC-CHAIN set to greater than 0.00021 BTC" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">I3</span> Save</h3>
+<h3><span class="bu-substep">F3</span> Save</h3>
 <p>Click <strong>Save</strong>.</p>
 <figure class="bu-shot"><img src="assets/img/bec/i3.webp" alt="The Save button on the Checkout Appearance settings" width="960" height="525" loading="lazy" decoding="async"></figure>
 <div class="bu-note"><p><strong>Why:</strong> Lightning suits small payments: they arrive at once and the fees are tiny. On-chain suits bigger amounts, where its security matters most.</p></div>
-<h2 id="step-j"><span class="bu-num">J</span> Preview and submit</h2>
-<p>Check your listing and send it in for approval.</p>
-<h3><span class="bu-substep">J1</span> Preview your listing</h3>
-<p>At the bottom of your listing, click <strong>Preview</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/j1.webp" alt="The Preview button at the bottom of the listing form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">J2</span> Check it, then submit</h3>
-<p>Check all the details, the donation addresses and the links. When everything is right, click <strong>Submit listing</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/j2.webp" alt="The listing preview with the Submit listing button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">J3</span> Wait for approval</h3>
-<p>You'll see that your listing was sent. The Bitcoin Confederation team reviews it, and you'll get a message when it's approved.</p>
-<figure class="bu-shot"><img src="assets/img/bec/j3.webp" alt="The message: listing submitted, visible once approved" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h2 id="step-k"><span class="bu-num">K</span> Post your verification on X</h2>
-<p>Once your listing is approved, post on X (Twitter) to show that you control the donation addresses.</p>
-<h3><span class="bu-substep">K1</span> Write the post</h3>
-<p>Your post must include these three things, exactly:</p>
-<ol>
-<li><strong>Your Bitcoin Confederation listing link</strong>, for example <code>https://bitcoinconfederation.org/listing/your-project-name</code></li>
-<li><strong>Your on-chain Bitcoin address</strong>, the one that starts with bc1 or 3, from your self-custodial wallet</li>
-<li><strong>Your Lightning address</strong>, for example <code>yourproject@blink.sv</code></li>
-</ol>
-<p>For example:</p>
-<blockquote class="bu-post-example"><p>Our project is now on Bitcoin Confederation!</p>
-<p>Profile: https://bitcoinconfederation.org/listing/your-project<br>
-On-chain: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh<br>
-Lightning: yourproject@blink.sv</p></blockquote>
-<h3><span class="bu-substep">K2</span> Post it and copy its link</h3>
-<p>Click <strong>Post</strong>. Then open the post and copy its address from your browser's address bar. It looks like <code>https://x.com/YourName/status/1234567890</code>.</p>
-<h2 id="step-l"><span class="bu-num">L</span> Add the post to your listing</h2>
-<p>Swap the X profile you put in step H6 for the address of your verification post.</p>
-<h3><span class="bu-substep">L1</span> Open your listings</h3>
-<p>On bitcoinconfederation.org, open your account menu and click <strong>My Listings</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l1.webp" alt="The account menu with My Listings" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">L2</span> Edit your listing</h3>
-<p>Click <strong>Edit</strong> on your listing.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l2.webp" alt="Your listings, with the Edit button" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">L3</span> Paste the post's address</h3>
-<p>In <strong>Address Verification Tweet</strong>, replace your X profile with the address of your verification post.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l3.webp" alt="The Address Verification Tweet field with a post's address" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">L4</span> Save your changes</h3>
-<p>Click <strong>Save changes</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l4.webp" alt="The Save changes button at the bottom of the listing form" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">L5</span> View your listing</h3>
-<p>Your changes are saved. Click <strong>View</strong> to see your listing.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l5.webp" alt="The message: your changes have been saved, with the View link" width="960" height="525" loading="lazy" decoding="async"></figure>
-<h3><span class="bu-substep">L6</span> Check it</h3>
-<p>Your listing is live, with its donation details.</p>
-<figure class="bu-shot"><img src="assets/img/bec/l6.webp" alt="A live listing on the Bitcoin Confederation" width="960" height="525" loading="lazy" decoding="async"></figure>
 
-<div class="bu-callout"><p>You're done.</p><p>Your circular economy project is on the Bitcoin Confederation, and can take donations over Lightning and on-chain.</p></div>
+<div class="bu-callout"><p>You're done.</p><p>Your project has its own donation page, and can take Bitcoin over Lightning and on-chain.</p></div>
 
 <h2>What next?</h2>
 <ul>
-<li>Share your listing link on social media</li>
+<li>Share your crowdfund link on social media</li>
 <li>Add your BTCPay donation button to your website</li>
-<li>Keep your listing up to date with what your project is doing</li>
+<li>If your project is in the CBAF, add the crowdfund link to your profile on <a href="https://powbot.africa">powbot.africa</a></li>
 </ul>
 
 <div class="bu-note bu-note--end"><p><strong>Stuck at a step?</strong> Message us on <a href="https://wa.me/27713389109">WhatsApp</a> or <a href="https://t.me/bitcoinubuntu">Telegram</a>.</p></div>
