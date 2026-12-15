@@ -111,8 +111,50 @@
   }
   var fitting = 0;
   window.addEventListener("resize", function () {
-    if (!fitting) fitting = requestAnimationFrame(function () { fitting = 0; fitWaves(); });
+    if (!fitting) fitting = requestAnimationFrame(function () { fitting = 0; fitWaves(); headWaves(); });
   });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { headWaves(); });
+
+  // The headline's "some problems" wave (Glenn, 15 Dec 2026: "the line looks a bit jagged, more so on the left"). The
+  // browser's own wavy underline is built from repeated pieces, and on screens of 1.5 or 2.625 pixels to the point
+  // their joins fall between pixels, worst under a long name. Drawn like the rows' waves instead: one smooth line per
+  // name, and per line of text when a name wraps, in whole waves, where the underline was, 0.07em thick. If this
+  // doesn't run, the browser's underline stays (bu.css: only .is-waved drops it).
+  function headWaves() {
+    var h = el.summary, old = h.querySelector(".bu-headwaves");
+    if (old) old.remove();
+    var links = h.querySelectorAll("a.u-problem");
+    h.classList.toggle("is-waved", links.length > 0);
+    if (!links.length) return;
+    var fs = parseFloat(getComputedStyle(h).fontSize), box = h.getBoundingClientRect();
+    // The browser's wave in size, compared magnified: a wave 3.5 strokes long and 1.4 strokes high (a curve reaches half
+    // way to its control points, so they sit 1.4 strokes either side of the middle), the middle 0.255em under the
+    // baseline
+    var sw = 0.07 * fs, amp = 1.4 * sw, period = 3.5 * sw, mid = 0.255 * fs, out = "";
+    for (var i = 0; i < links.length; i++) {
+      var probe = document.createElement("span");        // where the baseline is: a 0 x 0 box sits on it
+      probe.className = "bu-probe";
+      links[i].appendChild(probe);
+      var rs = links[i].getClientRects(), last = rs[rs.length - 1];
+      var base = probe.getBoundingClientRect().bottom - last.top;
+      probe.remove();
+      for (var j = 0; j < rs.length; j++) {
+        var r = rs[j], w = r.width;
+        if (w < 1) continue;
+        var n = 2 * Math.max(2, Math.round(w / period)), hw = w / n, y0 = sw / 2, y1 = y0 + amp, y2 = y0 + 2 * amp;
+        var d = "M0 " + y1.toFixed(2) + " Q" + (hw / 2).toFixed(2) + " " + y0.toFixed(2) + " " + hw.toFixed(2) + " " + y1.toFixed(2);
+        for (var k = 2; k <= n; k++) d += " T" + (hw * k).toFixed(2) + " " + y1.toFixed(2);
+        out += '<svg width="' + w.toFixed(2) + '" height="' + (y2 + sw / 2).toFixed(2) + '" style="left:' +
+          (r.left - box.left).toFixed(2) + "px;top:" + (r.top - box.top + base + mid - y1).toFixed(2) + 'px" focusable="false">' +
+          '<path d="' + d + '" fill="none" stroke="#d9700a" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round"/></svg>';
+      }
+    }
+    var layer = document.createElement("span");
+    layer.className = "bu-headwaves";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = out;
+    h.appendChild(layer);
+  }
 
   function line(s, now) {
     var start = now - 24 * 3600 * 1000, t = start, out = "";
@@ -387,6 +429,7 @@
       if (shown === "cant") return;                       // already showing the list: rebuilding it would drop focus
       shown = "cant";
       el.summary.textContent = "We can’t check right now.";
+      headWaves();
       el.checked.innerHTML = (data
         ? "Our last check was at <strong>" + hm(at) + " UTC</strong>" + (now - at > 24 * 3600 * 1000 ? " on " + day(at) : "") + "."
         : "We couldn’t load our readings.") + " Until we’re back, check each company’s own status page.";
@@ -425,6 +468,7 @@
         // No "The other 18 are working." after the names (Glenn, 7 Dec 2026: it goes without saying)
       }
       el.summary.innerHTML = html;
+      headWaves();
       // Coming up: one line per company with planned maintenance, soonest first, each name jumping to its row
       var soon = upcoming(ids);
       if (el.planned) {

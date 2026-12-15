@@ -451,6 +451,17 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 /* Headline names link to their rows; they keep their state's texture on hover */
 .bu-status__summary a { color: inherit; padding-block: 0.1em; }   /* tap area 44 px+ without moving the text */
 .bu-status__summary a:hover { background: var(--bu-mint-tint); }
+/* The "some problems" wave under a name, drawn by whats-down.js (headWaves) as one smooth line; the browser's wavy
+   underline, kept if the script can't draw, looked jagged (Glenn, 15 Dec 2026). In forced colours, the underline. */
+.bu-status__summary { position: relative; }
+.bu-status__summary.is-waved a.u-problem { text-decoration: none; }
+.bu-headwaves { position: absolute; inset: 0; pointer-events: none; }
+.bu-headwaves svg { position: absolute; overflow: visible; }
+.bu-probe { display: inline-block; width: 0; height: 0; }
+@media (forced-colors: active) {
+  .bu-headwaves { display: none; }
+  .bu-status__summary.is-waved a.u-problem { text-decoration: underline wavy; }
+}
 .bu-status__summary a.u-down:hover { text-decoration-thickness: 0.14em; }
 .bu-status__summary a.u-problem:hover, .bu-status__summary a.u-maint:hover { text-decoration-thickness: 0.07em; }
 .bu-status__summary a.u-gone:hover { text-decoration-thickness: 0.1em; }
