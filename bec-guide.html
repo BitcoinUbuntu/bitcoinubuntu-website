@@ -139,11 +139,11 @@
 <p>Copy the full address of your crowdfund page. This is the link you share, so people can donate.</p>
 <figure class="bu-shot"><img src="assets/img/bec/g6.webp" alt="The crowdfund page, ready to copy its address" width="960" height="525" loading="lazy" decoding="async"></figure>
 <h2 id="step-f"><span class="bu-num">F</span> Make Lightning the default</h2>
-<p>Have your donation page open on Lightning.</p>
-<h3><span class="bu-substep">F1</span> Choose Lightning</h3>
-<p>In BTCPay's settings, open <strong>Checkout Appearance</strong>. Set the default payment method to <strong>BTC-LN</strong> (Lightning) and click <strong>Save</strong>.</p>
-<figure class="bu-shot"><img src="assets/img/bec/i2.webp" alt="BTCPay's Checkout Appearance settings, with the default payment method set to BTC-LN" width="960" height="525" loading="lazy" decoding="async"></figure>
-<div class="bu-note"><p><strong>Why:</strong> most donations are small, and Lightning payments arrive at once with tiny fees. Donors can still choose on-chain.</p></div>
+<p>Set up checkout so small payments go over Lightning, and bigger ones can go on-chain.</p>
+<h3><span class="bu-substep">F1</span> Lightning first, on-chain for bigger amounts</h3>
+<p>In BTCPay's settings, open <strong>Checkout Appearance</strong>. Set the default payment method to <strong>BTC-LN</strong> (Lightning). For BTC-CHAIN, choose <strong>Greater than</strong> and enter <strong>0.00021 BTC</strong>, then click <strong>Save</strong>. On-chain is then offered only above that amount, and smaller payments use Lightning.</p>
+<figure class="bu-shot"><img src="assets/img/bec/i2.webp" alt="The default payment method set to BTC-LN, and BTC-CHAIN set to greater than 0.00021 BTC" width="960" height="525" loading="lazy" decoding="async"></figure>
+<div class="bu-note"><p><strong>Why:</strong> Lightning suits small payments: they arrive at once and the fees are tiny. On-chain suits bigger amounts, where its security matters most.</p></div>
 
 <div class="bu-callout"><p>You're done.</p><p>Your project has its own donation page, and can take Bitcoin over Lightning and on-chain.</p></div>
 
