@@ -424,6 +424,13 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-line--live i { min-width: 0; }
 .bu-line--live .warn, .bu-line--live .down, .bu-line--live .maint, .bu-line--live .gone, .bu-line--live .quiet { min-width: 12px; }
 .bu-line--live .maint { min-width: 17px; }
+/* What a spell was, on hover or tap (whats-down.js, Glenn, 15 Dec 2026): ink note, white text, over the line */
+.bu-tip { position: fixed; z-index: 40; max-width: min(20rem, calc(100vw - 16px)); padding: var(--bu-space-2) var(--bu-space-3);
+  background: var(--bu-ink); color: var(--bu-paper); border: 1px solid transparent; border-radius: var(--bu-radius-inner);
+  font-size: var(--bu-text-sm); line-height: 1.4; pointer-events: none; overflow-wrap: anywhere; }
+.bu-tip[hidden] { display: none; }
+.bu-tip strong, .bu-tip span { display: block; }
+.bu-tip span { margin-top: var(--bu-space-1); }
 /* "Some problems": one vector wave per spell, drawn and clipped by whats-down.js (Glenn, 9 Dec 2026: the repeated 7 px
    background tile looked jagged on phones) */
 .bu-line .warn { height: 8px; }

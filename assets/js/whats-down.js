@@ -123,18 +123,90 @@
     function bit(cls, a, b) { if (b > a) out += '<i class="' + cls + '" style="flex:' + (b - a) + ' 1 0px"></i>'; }
     function gap(a, b) { var w = Math.min(Math.max(watched, a), b); bit("none", a, w); bit("ok", w, b); }
     var segs = s.day.map(function (x) {
-      return { a: Math.max(Date.parse(x.from), start), b: x.to ? Date.parse(x.to) : now, s: x.s };
+      return { a: Math.max(Date.parse(x.from), start), b: x.to ? Date.parse(x.to) : now, s: x.s, open: !x.to,
+               since: x.since ? Date.parse(x.since) : NaN, t: x.t };
     }).filter(function (x) { return x.b > start; }).sort(function (x, y) { return x.a - y.a; });
     segs.forEach(function (x) {
       var a = Math.max(x.a, t), b = Math.min(Math.max(x.b, a), now);
       if (b <= a && x.b < now) return;
       gap(t, a);
-      out += '<i class="' + x.s + '" style="flex:' + Math.max(b - a, 1) + ' 0 0px">' + (x.s === "warn" ? WAVE : "") + "</i>";
+      out += '<i class="' + x.s + '" data-tip="' + esc(tip(s, x, a, b, now)) + '" style="flex:' + Math.max(b - a, 1) +
+        ' 0 0px">' + (x.s === "warn" ? WAVE : "") + "</i>";
       t = b;
     });
     gap(t, now);
     return out || '<i class="ok" style="flex:1 1 0px"></i>';
   }
+
+  // What a spell was, for the hover or tap note: its state and times, then what the company said during it (the
+  // checker keeps up to 3 lines a spell since 15 Dec 2026; older spells have none). An open spell without its own
+  // lines yet borrows the row's current problems in its state.
+  function tip(s, x, a, b, now) {
+    var st = STATES[x.s];
+    if (!st) return "";
+    var from = isNaN(x.since) ? a : Math.min(x.since, a);
+    var head = st.word + (x.open ? " since " + when(from, now) + " UTC" : ", " + when(from, now) + " to " + when(b, now) + " UTC");
+    var texts = x.t || (x.open ? (s.problems || []).filter(function (q) { return q.s === x.s; })
+      .map(function (q) { return q.text.replace(/^Planned maintenance: /, ""); }) : []);
+    return [head].concat(texts).join("\n");
+  }
+
+  // ---- the note: on hover with a mouse, on tap with a finger (Glenn, 15 Dec 2026) ----
+  // The line is only 12 px tall and a short spell 12 to 17 px wide, so the target is a 44 px band across the line
+  // and the nearest spell within 8 px. Hidden from screen readers like the line: the row's sentences say the same.
+  var tipEl = null, tipFor = null, lastPointer = "mouse";
+  function hideTip() { if (tipEl) tipEl.hidden = true; tipFor = null; }
+  function spellAt(target, x, y) {
+    var r0 = target && target.closest && !target.closest("a") && target.closest(".bu-service");
+    var ln = r0 && r0.querySelector(".bu-line--live");
+    if (!ln) return null;
+    var r = ln.getBoundingClientRect();
+    if (y < r.top + r.height / 2 - 22 || y > r.top + r.height / 2 + 22) return null;
+    var best = null, gap = 9, sp = ln.querySelectorAll("i[data-tip]");
+    for (var i = 0; i < sp.length; i++) {
+      var b = sp[i].getBoundingClientRect(), d = x < b.left ? b.left - x : x > b.right ? x - b.right : 0;
+      if (d < gap && sp[i].getAttribute("data-tip")) { gap = d; best = sp[i]; }
+    }
+    return best;
+  }
+  function showTip(sp) {
+    if (sp === tipFor) return;
+    if (!tipEl) {
+      tipEl = document.createElement("div");
+      tipEl.className = "bu-tip";
+      tipEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(tipEl);
+    }
+    tipFor = sp;
+    var lines = sp.getAttribute("data-tip").split("\n");
+    tipEl.innerHTML = "<strong>" + esc(lines[0]) + "</strong>" +
+      lines.slice(1).map(function (l) { return "<span>" + esc(l) + "</span>"; }).join("");
+    tipEl.style.left = tipEl.style.top = "0px";               // measured at the left edge, or its last place narrows it
+    tipEl.hidden = false;
+    var b = sp.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var vw = document.documentElement.clientWidth, hd = document.querySelector(".bu-header");
+    var under = hd ? hd.getBoundingClientRect().bottom : 0;
+    var top = b.top - h - 12;
+    if (top < under + 8) top = b.bottom + 12;                  // no room above, under the sticky header: below
+    tipEl.style.left = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, vw - w - 8)) + "px";
+    tipEl.style.top = top + "px";
+  }
+  document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; }, true);
+  el.board.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var sp = spellAt(e.target, e.clientX, e.clientY);
+    if (sp) showTip(sp); else hideTip();
+  });
+  el.board.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+  document.addEventListener("click", function (e) {         // a tap opens it; the same tap again, or anywhere else, closes
+    var sp = spellAt(e.target, e.clientX, e.clientY);
+    if (sp && sp === tipFor && lastPointer !== "mouse") hideTip();
+    else if (sp) showTip(sp);
+    else hideTip();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("resize", hideTip);
 
   function sameDay(a, b) { return new Date(a).toISOString().slice(0, 10) === new Date(b).toISOString().slice(0, 10); }
   function when(t, now) { return (sameDay(t, now) ? "" : "yesterday ") + hm(t); }
@@ -363,6 +435,7 @@
       el.key.hidden = false;
       keyNone([data.watched_from].concat(ids.map(function (id) { return data.services[id].watched_from; }))
         .some(function (w) { return Date.parse(w || "") > at - 24 * 3600 * 1000; }));
+      hideTip();
       el.board.innerHTML = board(data.groups, function (id) { return row(id, data.services[id], at); });
       fitWaves();
       if (!drawn) { drawn = true; arrive(); }            // opened from a link with #svc-..., before the rows existed
