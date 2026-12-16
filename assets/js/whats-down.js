@@ -332,35 +332,36 @@
     var st = STATES[s.state], info = list.services[id] || {};
     var tag = s.automatic ? ' <span class="bu-tag">auto</span>' : "";
     var link = '<a href="' + esc(s.url || info.url) + '">' + addr(s.label || info.label) + "</a>";
+    var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
+    var muted = quiet ? ' class="bu-muted"' : "";
+    // Everything said about a row is one bulleted list, one point per bullet, above the status-page line
+    // (Glenn, 16 Dec 2026: Coinbase's and Luno's bullets read cleaner than the other rows' run-on paragraphs).
+    // Order: what's wrong now, planned maintenance, what was wrong earlier today, our own line about it.
+    var items = [];
+    function add(html, cls) { items.push("<li" + (cls && !quiet ? ' class="' + cls + '"' : "") + ">" + html + "</li>"); }
     // Every open problem, each with the company's own start time (Glenn, 7 Dec: the whole picture here,
-    // without going to their page). One problem reads as a sentence; two or more as a short list.
-    var items = (s.state !== "ok" && s.state !== "quiet" && s.problems || []).map(function (q) {
-      return esc(q.text) + (q.since ? " " + since(Date.parse(q.since), now) : "") +
-        (q.until ? " Until " + hm(Date.parse(q.until)) + " UTC." : "");
+    // without going to their page)
+    (s.state !== "ok" && s.state !== "quiet" && s.problems || []).forEach(function (q) {
+      add(esc(q.text) + (q.since ? " " + since(Date.parse(q.since), now) : "") +
+        (q.until ? " Until " + hm(Date.parse(q.until)) + " UTC." : ""));
     });
-    var text = [];
-    if (items.length === 1) text.push(items[0]);
-    if (s.state === "quiet" && s.note) text.push(esc(s.note));
-    if (s.state === "ok" && s.past) text.push(esc(s.past));
-    var earlier = s.state !== "ok" && s.state !== "quiet" && s.past ? '<p class="bu-muted">' + esc(s.past) + "</p>" : "";
+    if (s.state === "quiet" && s.note) add(esc(s.note));
     if (s.elsewhere && s.elsewhere.length) {
-      text.push(s.state === "ok"
+      add(s.state === "ok"
         ? "Problems reported in " + esc(andList(s.elsewhere)) + "; nothing for South Africa."
         : "Also problems reported in " + esc(andList(s.elsewhere)) + ".");
     }
-    // Our own line about the service (Spark: the wallets known to run on it, dated): after its problems, in a
-    // paragraph of its own so it runs the full width, not squeezed beside "Report a problem" (Glenn, 8 Dec)
-    var about = s.about ? '<p class="bu-muted">' + esc(s.about) + "</p>" : "";
-    var planned = windows(s.planned).map(function (w) { return '<p class="bu-service__planned">' + plannedLine(w) + "</p>"; }).join("");
-    var quiet = s.state === "ok";                       // a plain working row reads quieter (grey)
-    var muted = quiet ? ' class="bu-muted"' : "";
-    // The problem, note or "Had problems" text gets a paragraph of its own, full width, above the status-page
-    // line, the same as Spark's line (Glenn, 9 Dec: on a phone it was squeezed beside "Report a problem")
-    var body = (items.length > 1 ? '<ul class="bu-problems" aria-label="' + items.length + ' problems reported">' +
-        items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "") +
-      (text.length ? "<p" + muted + ">" + text.join(" ") + "</p>" : "") + planned + about +
+    windows(s.planned).forEach(function (w) { add(plannedLine(w)); });
+    // Each finished spell is its own bullet: the checker joins them into one text, each starting "Had problems
+    // from", "Was down from" or "Had planned maintenance from", with "N earlier spells" last
+    if (s.past) {
+      String(s.past).split(/ (?=(?:Was down|Had problems|Had planned maintenance) from |\d+ earlier spells? in the last)/)
+        .forEach(function (t) { add(esc(t), "bu-muted"); });
+    }
+    // Our own line about the service (Spark: the wallets known to run on it, dated): last (Glenn, 8 Dec)
+    if (s.about) add(esc(s.about), "bu-muted");
+    var body = (items.length ? '<ul class="bu-problems' + (quiet ? " bu-muted" : "") + '">' + items.join("") + "</ul>" : "") +
       withReport("<p" + muted + ">" + link + "</p>", info, s.name);   // every row links out (Glenn, 7 Dec)
-    body += earlier;
     return '<li class="bu-service" id="svc-' + esc(id) + '">' +
       '<h3 class="bu-service__top"><span class="bu-service__name">' + esc(s.name) + "</span>" + tag + '<span class="bu-sr">: </span><span class="bu-service__state' + st.cls + '">' + st.word + "</span></h3>" +
       '<div class="bu-line bu-line--live" aria-hidden="true">' + line(s, now) + "</div>" + body + "</li>";
@@ -370,7 +371,7 @@
     var info = list.services[id];
     var tag = info.automatic ? ' <span class="bu-tag">auto</span>' : "";
     return '<li class="bu-service"><h3 class="bu-service__top"><span class="bu-service__name">' + esc(info.name) + "</span>" + tag + "</h3>" +
-      (info.about ? "<p>" + esc(info.about) + "</p>" : "") +
+      (info.about ? '<ul class="bu-problems"><li>' + esc(info.about) + "</li></ul>" : "") +   // a bullet, as on the live rows
       withReport('<p><a href="' + esc(info.url) + '">' + addr(info.label) + "</a></p>", info, info.name) + "</li>";
   }
 
