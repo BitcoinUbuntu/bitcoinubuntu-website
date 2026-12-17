@@ -102,10 +102,10 @@ cd ~/signet-stack</code></pre></div>
       - -zmqpubrawblock=tcp://0.0.0.0:28332
       - -zmqpubrawtx=tcp://0.0.0.0:28333
     ports:
-      - &quot;38332:38332&quot;
+      - &quot;127.0.0.1:38332:38332&quot;
       - &quot;38333:38333&quot;
-      - &quot;28332:28332&quot;
-      - &quot;28333:28333&quot;
+      - &quot;127.0.0.1:28332:28332&quot;
+      - &quot;127.0.0.1:28333:28333&quot;
 
   electrs:
     build:
@@ -128,7 +128,7 @@ cd ~/signet-stack</code></pre></div>
       - bitcoin_data:/bitcoin
       - electrs_data:/data
     ports:
-      - &quot;60601:60601&quot;
+      - &quot;127.0.0.1:60601:60601&quot;
 
 volumes:
   bitcoin_data:
