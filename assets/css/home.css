@@ -23,5 +23,5 @@
 .is-riding + .robot-pause { visibility: hidden; }
 .robot-awake .bu-robot[data-robot-ride]:not(.is-live) img { visibility: hidden; }
 
-/* One column (phones, tablets held upright): the photo's own space below it is enough. With the hero's padding as well there was a big white gap before Learn (Glenn, 27 Dec 2026). */
-@media (max-width: 63.99em) { .bu-hero { padding-bottom: 0; } }
+/* The space above Learn is enough. With the hero's padding as well there was a big white gap, on phones and computers (Glenn, 27 Dec 2026). */
+.bu-hero { padding-bottom: 0; }
