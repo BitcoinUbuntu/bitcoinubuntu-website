@@ -6,7 +6,9 @@
                                    The choice is kept in this browser, for every page he is on, until play is pressed
      data-robot-ride               on a second box further down: when it comes on screen the same robot rides in there from the right and waves.
                                    He goes back when the first box is on screen again. On a page with such a box his files are fetched at the first scroll,
-                                   and he is made ready while the page is still, so neither the scrolling nor the ride stutters
+                                   and he is made ready while the page is still, so neither the scrolling nor the ride stutters.
+                                   On a touch screen that shows only this box he doesn't ride: his picture is simply there, he comes alive once
+                                   it is on screen and the page has come to rest, and he holds still whenever the page moves
      data-robot-follow             on a box round him that stays in view (position: sticky) inside a lane: he moves down the lane as the page is read */
 (() => {
   const boxes = [...document.querySelectorAll("[data-robot]")]; let box = boxes[0]; const net = navigator.connection || {}, here = new URL(".", document.currentScript.src);
@@ -15,6 +17,7 @@
   const page = document.documentElement, effectsOff = () => page.classList.contains("fx-off");  // the dashboard's "Screen effects" switch
   const TRAIL = 70, FOOT = 84;   // pixels: the furthest he falls behind, and the space kept under him for the "Top" button
   const STILL = 300;             // milliseconds without scrolling that count as standing still
+  const REST = 500, GO = 200;    // on a phone: milliseconds at rest before he comes alive, and before he carries on after a scroll
   const KEY = "pb-robot";        // where "paused" is kept; storage can be blocked, and then the choice lasts for this page only
   let robot = null, button = null, begun = false, woken = false, paused = false, waiting = false;   // waiting: he is about to ride in, so nothing shows yet
   const recall = () => { if ("robotPause" in box.dataset) try { paused = localStorage.getItem(KEY) === "paused"; } catch { /* as he is */ } };
@@ -29,6 +32,30 @@
     let timer = 0; const again = () => { clearTimeout(timer); timer = setTimeout(() => { removeEventListener("scroll", again); done(); }, STILL); };
     addEventListener("scroll", again, { passive: true }); again();
   })]);
+  const calm = () => boxes.length > 1 && matchMedia("(pointer: coarse)").matches && boxes.filter(b => b.offsetWidth).length === 1;
+  const settled = () => new Promise(done => {   // he is on screen, and neither the page nor a finger has moved for a moment
+    let timer = 0, seen = false; const moves = ["scroll", "touchstart", "touchmove"];
+    const again = () => { clearTimeout(timer); if (seen) timer = setTimeout(() => { eye.disconnect(); moves.forEach(m => removeEventListener(m, again)); done(); }, REST); };
+    const eye = new IntersectionObserver(all => { seen = all.at(-1).intersectionRatio >= 0.6; again(); }, { threshold: 0.6 });
+    moves.forEach(m => addEventListener(m, again, { passive: true })); eye.observe(box);
+  });
+  async function wakeCalmly() {   // every heavy step waits for its own quiet moment; until the last one the still picture shows
+    if (woken) return; woken = true; box = boxes.find(b => b.offsetWidth); recall();
+    try {
+      await settled();
+      await Promise.all([script("robot-model.js"), script("robot.js")]);
+      const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); box.append(canvas);
+      const live = await startRobot(canvas, { moment: settled });
+      if (!live) { canvas.remove(); return; }
+      live.halt(true);
+      canvas.addEventListener("webglcontextlost", () => { live.stop(); robot = null; box.classList.remove("is-live"); button?.remove(); });
+      await settled(); live.warm();
+      await settled(); if (live.gl.isContextLost()) return;
+      if ("robotPause" in box.dataset) addButton();
+      robot = live; show(); box.classList.add("is-live"); live.halt(false);
+      let timer = 0; addEventListener("scroll", () => { live.halt(true); clearTimeout(timer); timer = setTimeout(() => live.halt(false), GO); }, { passive: true });
+    } catch { /* the still picture stays */ }
+  }
   async function wake() {
     if (woken) return; woken = true;
     try {
@@ -103,18 +130,20 @@
     addEventListener("scroll", start, { passive: true }); addEventListener("resize", start); start();
   }
   async function ahead() {   // the first scroll: only fetch his files, which is light; the heavy part waits until the page is still
-    if (woken) return;
+    if (robot || woken && !calm()) return;
     await Promise.all(["robot-model.js", "robot.js"].map(name => new Promise(done => {
       const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = new URL(name, here); l.onload = l.onerror = done; document.head.append(l);
     })));
+    if (calm()) return;   // the rest waits until he is on screen
     await still();
     if (!woken) { box = boxes.find(b => b.offsetWidth) || box; wake(); }
   }
   function begin() {
     if (begun || effectsOff()) return;
     begun = true;
-    if (boxes.length > 1) page.classList.add("robot-awake");   // no still picture where he is going to ride in
-    const watch = () => { const near = new IntersectionObserver((all, me) => { const e = all.find(x => x.isIntersecting); if (e) { me.disconnect(); hurry(); if (!woken) box = e.target; wake(); } }, { rootMargin: "300px" }); boxes.forEach(b => near.observe(b)); if (boxes.some(b => "robotRide" in b.dataset)) addEventListener("scroll", ahead, { once: true, passive: true }); };
+    const quiet = calm();
+    if (boxes.length > 1 && !quiet) page.classList.add("robot-awake");   // no still picture where he is going to ride in
+    const watch = () => { if (quiet) { addEventListener("scroll", ahead, { once: true, passive: true }); wakeCalmly(); return; } const near = new IntersectionObserver((all, me) => { const e = all.find(x => x.isIntersecting); if (e) { me.disconnect(); hurry(); if (!woken) box = e.target; wake(); } }, { rootMargin: "300px" }); boxes.forEach(b => near.observe(b)); if (boxes.some(b => "robotRide" in b.dataset)) addEventListener("scroll", ahead, { once: true, passive: true }); };
     const ready = () => { const first = box.dataset.robotAfter; if (!first || document.querySelector(first)) watch(); else setTimeout(ready, 250); };
     if (document.readyState === "complete") ready(); else addEventListener("load", () => setTimeout(ready, 200));
   }

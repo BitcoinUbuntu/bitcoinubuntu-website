@@ -802,7 +802,7 @@ async function startRobot(canvas, options = {}) {
   }
 
   // ---------- running: only while he is on screen ----------
-  let last = 0, request = 0, onScreen = true, paused = false;
+  let last = 0, request = 0, onScreen = true, paused = false, halted = false;   // halted: held still for a moment, as he is
   const stats = { frames: 0, work: 0 };
   function tick(time) {
     request = requestAnimationFrame(tick);
@@ -815,7 +815,7 @@ async function startRobot(canvas, options = {}) {
   });
   function run() {
     cancelAnimationFrame(request);
-    if ((onScreen || ride.off) && !paused) { last = performance.now(); request = requestAnimationFrame(tick); }
+    if ((onScreen || ride.off) && !paused && !halted) { last = performance.now(); request = requestAnimationFrame(tick); }
   }
   watcher.observe(canvas);
   function stand(name) {
@@ -844,6 +844,7 @@ async function startRobot(canvas, options = {}) {
     },
     ride(pixels) { if (paused) return; if (spin.angle) { spin.angle = spin.speed = spin.goal = 0; } spin.held = false; arm.frame = 0; arm.pose = arm.from = null; play("ride"); ride.from = ride.off = pixels; asked = "wave"; canvas.style.transform = `translateX(${pixels}px)`; run(); },  // rides in from this far to the right of his place, then waves
     warm() { if (!paused && !stats.frames) draw(step(0)); },   // one picture while nobody sees him: the first is the heavy one, so it is over before he rides in
+    halt(value) { if (halted !== value) { halted = value; run(); } },   // for the page: hold still while it scrolls, then carry on from there
     pause() { if (!paused) hold(); }, resume() { if (paused) { paused = false; canvas.style.cursor = "grab"; run(); } }, get paused() { return paused; },
     stop() { cancelAnimationFrame(request); watcher.disconnect(); listeners.abort(); },
   };
