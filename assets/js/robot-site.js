@@ -5,7 +5,8 @@
      data-robot-pause              adds a pause button right after the box (="smooth": its icon without the pixel steps); paused, he goes back to the pose of the still picture.
                                    The choice is kept in this browser, for every page he is on, until play is pressed
      data-robot-ride               on a second box further down: when it comes on screen the same robot rides in there from the right and waves.
-                                   He goes back when the first box is on screen again
+                                   He goes back when the first box is on screen again. On a page with such a box his files are fetched at the first scroll,
+                                   and he is made ready while the page is still, so neither the scrolling nor the ride stutters
      data-robot-follow             on a box round him that stays in view (position: sticky) inside a lane: he moves down the lane as the page is read */
 (() => {
   const boxes = [...document.querySelectorAll("[data-robot]")]; let box = boxes[0]; const net = navigator.connection || {}, here = new URL(".", document.currentScript.src);
@@ -13,8 +14,9 @@
   if (typeof DecompressionStream === "undefined" || !window.WebGL2RenderingContext) return;
   const page = document.documentElement, effectsOff = () => page.classList.contains("fx-off");  // the dashboard's "Screen effects" switch
   const TRAIL = 70, FOOT = 84;   // pixels: the furthest he falls behind, and the space kept under him for the "Top" button
+  const STILL = 300;             // milliseconds without scrolling that count as standing still
   const KEY = "pb-robot";        // where "paused" is kept; storage can be blocked, and then the choice lasts for this page only
-  let robot = null, button = null, begun = false, paused = false, waiting = false;   // waiting: he is about to ride in, so nothing shows yet
+  let robot = null, button = null, begun = false, woken = false, paused = false, waiting = false;   // waiting: he is about to ride in, so nothing shows yet
   const recall = () => { if ("robotPause" in box.dataset) try { paused = localStorage.getItem(KEY) === "paused"; } catch { /* as he is */ } };
   const keep = () => { try { if (paused) localStorage.setItem(KEY, "paused"); else localStorage.removeItem(KEY); } catch { /* not remembered */ } };
 
@@ -22,11 +24,17 @@
     const s = document.createElement("script"); s.src = new URL(name, here); s.onload = done; s.onerror = failed; document.head.append(s);
   });
   const asleep = () => page.classList.remove("robot-awake");   // the still pictures show again
+  let hurry; const close = new Promise(done => hurry = done);   // he is nearly on screen: no more waiting
+  const still = () => Promise.race([close, new Promise(done => {   // once the page has not moved for a moment
+    let timer = 0; const again = () => { clearTimeout(timer); timer = setTimeout(() => { removeEventListener("scroll", again); done(); }, STILL); };
+    addEventListener("scroll", again, { passive: true }); again();
+  })]);
   async function wake() {
+    if (woken) return; woken = true;
     try {
       await Promise.all([script("robot-model.js"), script("robot.js")]);
       const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true"); box.append(canvas);
-      const live = await startRobot(canvas);
+      const live = await startRobot(canvas, { moment: still });
       if (!live) { canvas.remove(); asleep(); return; }
       canvas.addEventListener("webglcontextlost", () => { live.stop(); robot = null; asleep(); box.classList.remove("is-live"); button?.remove(); });
       if ("robotPause" in box.dataset) addButton();
@@ -34,6 +42,7 @@
       if (boxes.length > 1) move();
       const first = box, check = () => { if (box !== first || waiting) return; if (live.stats.frames > 1 || live.paused) box.classList.add("is-live"); else requestAnimationFrame(check); };
       check();
+      if (waiting) { await still(); if (robot && waiting) robot.warm(); }
     } catch { asleep(); /* the still picture stays */ }
   }
   function move() {      // the one robot goes to whichever of his boxes is on screen
@@ -93,11 +102,19 @@
     const start = () => { if (!moving) { moving = true; requestAnimationFrame(roll); } };
     addEventListener("scroll", start, { passive: true }); addEventListener("resize", start); start();
   }
+  async function ahead() {   // the first scroll: only fetch his files, which is light; the heavy part waits until the page is still
+    if (woken) return;
+    await Promise.all(["robot-model.js", "robot.js"].map(name => new Promise(done => {
+      const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = new URL(name, here); l.onload = l.onerror = done; document.head.append(l);
+    })));
+    await still();
+    if (!woken) { box = boxes.find(b => b.offsetWidth) || box; wake(); }
+  }
   function begin() {
     if (begun || effectsOff()) return;
     begun = true;
     if (boxes.length > 1) page.classList.add("robot-awake");   // no still picture where he is going to ride in
-    const watch = () => { const near = new IntersectionObserver((all, me) => { const e = all.find(x => x.isIntersecting); if (e) { me.disconnect(); box = e.target; wake(); } }, { rootMargin: "300px" }); boxes.forEach(b => near.observe(b)); };
+    const watch = () => { const near = new IntersectionObserver((all, me) => { const e = all.find(x => x.isIntersecting); if (e) { me.disconnect(); hurry(); if (!woken) box = e.target; wake(); } }, { rootMargin: "300px" }); boxes.forEach(b => near.observe(b)); if (boxes.some(b => "robotRide" in b.dataset)) addEventListener("scroll", ahead, { once: true, passive: true }); };
     const ready = () => { const first = box.dataset.robotAfter; if (!first || document.querySelector(first)) watch(); else setTimeout(ready, 250); };
     if (document.readyState === "complete") ready(); else addEventListener("load", () => setTimeout(ready, 200));
   }

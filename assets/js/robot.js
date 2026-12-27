@@ -280,6 +280,7 @@ async function startRobot(canvas, options = {}) {
   // ---------- the model ----------
   const data = await (model.unpacked ||= unpackAside(model));
   const [figure, shadow, outline] = [await program(underway[0]), await program(underway[1]), await program(underway[2])];
+  await options.moment?.();                   // the page can hold back the next step, a heavy one, until a quiet moment
   const meshes = model.meshes.map(m => {
     const mesh = { ...m, array: gl.createVertexArray(), buffer: gl.createBuffer(), length: m.index[1] };
     gl.bindVertexArray(mesh.array);
@@ -842,6 +843,7 @@ async function startRobot(canvas, options = {}) {
       draw(pose); return pose;
     },
     ride(pixels) { if (paused) return; if (spin.angle) { spin.angle = spin.speed = spin.goal = 0; } spin.held = false; arm.frame = 0; arm.pose = arm.from = null; play("ride"); ride.from = ride.off = pixels; asked = "wave"; canvas.style.transform = `translateX(${pixels}px)`; run(); },  // rides in from this far to the right of his place, then waves
+    warm() { if (!paused && !stats.frames) draw(step(0)); },   // one picture while nobody sees him: the first is the heavy one, so it is over before he rides in
     pause() { if (!paused) hold(); }, resume() { if (paused) { paused = false; canvas.style.cursor = "grab"; run(); } }, get paused() { return paused; },
     stop() { cancelAnimationFrame(request); watcher.disconnect(); listeners.abort(); },
   };
