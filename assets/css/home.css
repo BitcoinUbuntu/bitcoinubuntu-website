@@ -1,0 +1,27 @@
+/* The home page only, so not in bu.css, which the Campus shares.
+   The robot: a still picture shows first; the live robot takes its place. His code is made in 3d-animation-studio/projects/002-robot. */
+.bu-mascot { position: relative; width: min(100%, 17rem); margin: 0; }
+.bu-robot { position: relative; aspect-ratio: 9 / 10; }
+.bu-robot img, .bu-robot canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.bu-robot canvas { visibility: hidden; }
+.bu-robot.is-live canvas { visibility: visible; }
+.bu-robot.is-live img { visibility: hidden; }
+
+/* Pause: a small button in the empty corner beside his wheels */
+.robot-pause { position: absolute; right: 0; bottom: 12%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: var(--bu-ink); background: var(--bu-paper); border: var(--bu-stroke-thin) solid var(--bu-ink); border-radius: var(--bu-radius-sm); cursor: pointer; }
+.robot-pause[hidden] { display: none; }
+@media (hover: hover) { .robot-pause:hover { background: var(--bu-mint); } }
+
+/* His first place: the opening screen, in the gap beside the lower photo. Only where the photos sit beside the text: on phones Glenn wants him in the PoWBoT section alone (27 Dec 2026). */
+.bu-mascot--hero { display: none; }
+@media (min-width: 64em) { .bu-mascot--hero { display: block; z-index: 1; position: absolute; right: -4%; bottom: -1.5rem; width: 52%; margin: 0; } }
+
+/* His second place, in the PoWBoT section: he rides in just above the line at its foot. Nothing shows there until then. */
+#powbot { overflow-x: clip; }
+.bu-mascot--powbot { width: min(100%, 17rem); justify-self: center; align-self: end; margin-bottom: calc(-1 * var(--bu-section) + 0.25rem); }
+@media (min-width: 56em) { .bu-mascot--powbot { width: min(100%, 22rem); margin-bottom: calc(-1 * var(--bu-section) + 0.2rem); } }
+.is-riding + .robot-pause { visibility: hidden; }
+.robot-awake .bu-robot[data-robot-ride]:not(.is-live) img { visibility: hidden; }
+
+/* One column (phones, tablets held upright): the photo's own space below it is enough. With the hero's padding as well there was a big white gap before Learn (Glenn, 27 Dec 2026). */
+@media (max-width: 63.99em) { .bu-hero { padding-bottom: 0; } }

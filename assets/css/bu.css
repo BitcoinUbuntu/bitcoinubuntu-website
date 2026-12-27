@@ -326,6 +326,15 @@ h1, h2, h3, h4, .bu-service a, .bu-card a, .bu-linklist a { overflow-wrap: anywh
 .bu-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--bu-space-1); }
 .bu-footer li a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--bu-space-2); font-weight: 600; text-decoration: none; }
 .bu-footer li a:hover { text-decoration: underline; }
+/* Phones: two columns (Glenn, 27 Dec 2026): the logo over the shorter list, Bitcoin Ubuntu elsewhere, and the page links beside both.
+   The logo and the space under it are as tall as two links, so the rows of the two columns line up, and both end level. */
+@media (max-width: 35.99em) {
+  .bu-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr); grid-template-rows: auto 1fr; gap: var(--bu-space-8) var(--bu-space-4); }
+  .bu-footer nav { grid-area: 1 / 2 / 3 / 3; align-self: end; }
+  .bu-footer__grid > ul { grid-area: 2 / 1; }
+  .bu-footer ul { display: grid; align-content: start; justify-items: start; }
+  .bu-footer li a { justify-content: flex-start; min-height: max(44px, 2.75rem); padding: 0; }
+}
 .bu-footer__small { margin-top: var(--bu-space-10); padding-top: var(--bu-space-5); border-top: var(--bu-stroke-thin) solid var(--bu-ink-rule); font-size: var(--bu-text-sm); color: var(--bu-on-ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bu-space-2) var(--bu-space-6); }
 .bu-footer__small a { color: var(--bu-on-ink-muted); }
 
